@@ -1,0 +1,3052 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VentanaPrincipal</class>
+ <widget class="QMainWindow" name="VentanaPrincipal">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1440</width>
+    <height>880</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1180</width>
+    <height>680</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Análisis Sísmico Modal Espectral y Tiempo-Historia - NTE E.030-2026</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="layoutCentral">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>8</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>8</number>
+    </property>
+    <item>
+     <widget class="QWidget" name="panelLateral" native="true">
+      <property name="minimumSize">
+       <size>
+        <width>330</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>330</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="layoutLateral">
+       <property name="spacing">
+        <number>8</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QScrollArea" name="scrollEntradas">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOff</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="contenidoEntradas">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>330</width>
+            <height>600</height>
+           </rect>
+          </property>
+          <layout class="QVBoxLayout" name="layoutEntradas">
+           <property name="spacing">
+            <number>4</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QGroupBox" name="grpNorma">
+             <property name="title">
+              <string>Parámetros sísmicos (NTE E.030-2026)</string>
+             </property>
+             <layout class="QFormLayout" name="layoutNorma">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <property name="labelAlignment">
+               <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+              </property>
+              <property name="horizontalSpacing">
+               <number>10</number>
+              </property>
+              <property name="verticalSpacing">
+               <number>6</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="lblZona">
+                <property name="text">
+                 <string>Zona</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QComboBox" name="cmbZona">
+                <property name="toolTip">
+                 <string>Zona sísmica donde se ubica el edificio (define el factor Z)</string>
+                </property>
+                <item>
+                 <property name="text">
+                  <string>Zona 4</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Zona 3</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Zona 2</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Zona 1</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="lblCategoria">
+                <property name="text">
+                 <string>Categoría</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QComboBox" name="cmbCategoria">
+                <property name="toolTip">
+                 <string>Uso de la edificación (define el factor U)</string>
+                </property>
+                <item>
+                 <property name="text">
+                  <string>A - Edificación esencial</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>B - Edificación importante</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>C - Edificación común</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="lblSuelo">
+                <property name="text">
+                 <string>Suelo</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QComboBox" name="cmbSuelo">
+                <property name="toolTip">
+                 <string>Perfil de suelo (define S, Tp y TL)</string>
+                </property>
+                <item>
+                 <property name="text">
+                  <string>S0 - Roca</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>S1 - Suelo muy rígido</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>S2 - Suelo rígido</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>S3 - Suelo intermedio</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>S4 - Suelo blando</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="lblSistema">
+                <property name="text">
+                 <string>Sistema</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QComboBox" name="cmbSistema">
+                <property name="toolTip">
+                 <string>Sistema estructural (define R0, CT y la deriva límite)</string>
+                </property>
+                <item>
+                 <property name="text">
+                  <string>Pórticos de concreto armado</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Dual de concreto armado</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Muros de concreto armado</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Pórticos de acero (SMF)</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Albañilería confinada</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="grpFactores">
+             <property name="title">
+              <string>Factores de diseño</string>
+             </property>
+             <layout class="QGridLayout" name="layoutFactores">
+              <property name="horizontalSpacing">
+               <number>8</number>
+              </property>
+              <property name="verticalSpacing">
+               <number>6</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="lblZ">
+                <property name="text">
+                 <string>Z</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QDoubleSpinBox" name="spinZ">
+                <property name="toolTip">
+                 <string>Factor de zona</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>0.050000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>1.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.050000000000000</double>
+                </property>
+                <property name="value">
+                 <double>0.450000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QLabel" name="lblU">
+                <property name="text">
+                 <string>U</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="3">
+               <widget class="QDoubleSpinBox" name="spinU">
+                <property name="toolTip">
+                 <string>Factor de uso</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>0.500000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>2.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.100000000000000</double>
+                </property>
+                <property name="value">
+                 <double>1.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="lblS">
+                <property name="text">
+                 <string>S</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QDoubleSpinBox" name="spinS">
+                <property name="toolTip">
+                 <string>Factor de suelo</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>0.500000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>3.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.050000000000000</double>
+                </property>
+                <property name="value">
+                 <double>1.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QLabel" name="lblR0">
+                <property name="text">
+                 <string>R0</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="3">
+               <widget class="QDoubleSpinBox" name="spinR0">
+                <property name="toolTip">
+                 <string>Coeficiente básico de reducción de fuerzas sísmicas</string>
+                </property>
+                <property name="decimals">
+                 <number>1</number>
+                </property>
+                <property name="minimum">
+                 <double>1.000000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>10.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.500000000000000</double>
+                </property>
+                <property name="value">
+                 <double>8.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="lblTp">
+                <property name="text">
+                 <string>Tp (s)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QDoubleSpinBox" name="spinTp">
+                <property name="toolTip">
+                 <string>Periodo que define la plataforma del espectro</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>0.100000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>2.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.050000000000000</double>
+                </property>
+                <property name="value">
+                 <double>0.400000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="2">
+               <widget class="QLabel" name="lblTL">
+                <property name="text">
+                 <string>TL (s)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="3">
+               <widget class="QDoubleSpinBox" name="spinTL">
+                <property name="toolTip">
+                 <string>Periodo que define el inicio del tramo de desplazamiento constante</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>0.500000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>5.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.100000000000000</double>
+                </property>
+                <property name="value">
+                 <double>2.500000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="lblIa">
+                <property name="text">
+                 <string>Ia</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QDoubleSpinBox" name="spinIa">
+                <property name="toolTip">
+                 <string>Factor de irregularidad en altura (1.00 si es regular)</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>0.500000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>1.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.050000000000000</double>
+                </property>
+                <property name="value">
+                 <double>1.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="2">
+               <widget class="QLabel" name="lblIp">
+                <property name="text">
+                 <string>Ip</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="3">
+               <widget class="QDoubleSpinBox" name="spinIp">
+                <property name="toolTip">
+                 <string>Factor de irregularidad en planta (1.00 si es regular)</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>0.500000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>1.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.050000000000000</double>
+                </property>
+                <property name="value">
+                 <double>1.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0" colspan="4">
+               <widget class="QLabel" name="lblR">
+                <property name="text">
+                 <string>R = R0 · Ia · Ip = 8.00  (estructura regular)</string>
+                </property>
+                <property name="tipo" stdset="0">
+                 <string>resultadoR</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="grpEdificio">
+             <property name="title">
+              <string>Geometría del edificio</string>
+             </property>
+             <layout class="QGridLayout" name="layoutEdificio">
+              <property name="horizontalSpacing">
+               <number>8</number>
+              </property>
+              <property name="verticalSpacing">
+               <number>6</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="lblPisos">
+                <property name="text">
+                 <string>N° pisos</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QSpinBox" name="spinPisos">
+                <property name="toolTip">
+                 <string>Cantidad de niveles del edificio</string>
+                </property>
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>30</number>
+                </property>
+                <property name="value">
+                 <number>5</number>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QLabel" name="lblModos">
+                <property name="text">
+                 <string>N° modos</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="3">
+               <widget class="QSpinBox" name="spinModos">
+                <property name="toolTip">
+                 <string>Cantidad de modos de vibración considerados</string>
+                </property>
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>6</number>
+                </property>
+                <property name="value">
+                 <number>3</number>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="lblAltura">
+                <property name="text">
+                 <string>h piso</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QDoubleSpinBox" name="spinAltura">
+                <property name="toolTip">
+                 <string>Altura típica de cada entrepiso</string>
+                </property>
+                <property name="suffix">
+                 <string> m</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="minimum">
+                 <double>2.000000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>6.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.100000000000000</double>
+                </property>
+                <property name="value">
+                 <double>3.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QLabel" name="lblCt">
+                <property name="text">
+                 <string>CT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="3">
+               <widget class="QDoubleSpinBox" name="spinCt">
+                <property name="toolTip">
+                 <string>Coeficiente para estimar el periodo fundamental T = hn / CT</string>
+                </property>
+                <property name="decimals">
+                 <number>0</number>
+                </property>
+                <property name="minimum">
+                 <double>20.000000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>80.000000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>5.000000000000000</double>
+                </property>
+                <property name="value">
+                 <double>35.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="lblDeriva">
+                <property name="text">
+                 <string>Deriva límite</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1" colspan="3">
+               <widget class="QDoubleSpinBox" name="spinDeriva">
+                <property name="toolTip">
+                 <string>Deriva máxima de entrepiso permitida por la norma</string>
+                </property>
+                <property name="decimals">
+                 <number>4</number>
+                </property>
+                <property name="minimum">
+                 <double>0.001000000000000</double>
+                </property>
+                <property name="maximum">
+                 <double>0.020000000000000</double>
+                </property>
+                <property name="singleStep">
+                 <double>0.000500000000000</double>
+                </property>
+                <property name="value">
+                 <double>0.007000000000000</double>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="espEntradas">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="marcoBotones" native="true">
+         <layout class="QVBoxLayout" name="layoutBotones">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>4</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QPushButton" name="btnCargar">
+            <property name="toolTip">
+             <string>Cargar formas de modo, masas, periodos y parámetros desde un Excel o CSV</string>
+            </property>
+            <property name="text">
+             <string>Cargar datos desde archivo...</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="layoutBotonesDatos">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QPushButton" name="btnEjemplo">
+              <property name="toolTip">
+               <string>Volver a cargar el edificio de 5 pisos del Entregable 1</string>
+              </property>
+              <property name="text">
+               <string>Ejemplo</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnGuardarDatos">
+              <property name="toolTip">
+               <string>Guardar los datos de las tablas en un archivo para usarlos después</string>
+              </property>
+              <property name="text">
+               <string>Guardar datos</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCalcular">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>34</height>
+             </size>
+            </property>
+            <property name="toolTip">
+             <string>Ejecutar el análisis modal espectral (F5)</string>
+            </property>
+            <property name="text">
+             <string>Calcular</string>
+            </property>
+            <property name="rol" stdset="0">
+             <string>primario</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnExportar">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <property name="toolTip">
+             <string>Guardar el reporte en Excel y PDF, las figuras y las animaciones</string>
+            </property>
+            <property name="text">
+             <string>Exportar resultados...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabs">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabDatos">
+       <attribute name="title">
+        <string>Datos del modelo</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutDatos">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>10</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="layoutEncDatos">
+          <item>
+           <widget class="QLabel" name="lblAyudaDatos">
+            <property name="text">
+             <string>Formas de modo normalizadas respecto a la matriz de masas, del último piso al primero. Las celdas se pueden editar.</string>
+            </property>
+            <property name="tipo" stdset="0">
+             <string>ayuda</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="espEncDatos">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblOrigen">
+            <property name="text">
+             <string>Origen: ejemplo del Entregable 1</string>
+            </property>
+            <property name="tipo" stdset="0">
+             <string>ayuda</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layoutCuerpoDatos" stretch="3,1">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QVBoxLayout" name="layoutTablasDatos">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QTableWidget" name="tablaModos">
+              <property name="selectionMode">
+               <enum>QAbstractItemView::ContiguousSelection</enum>
+              </property>
+              <attribute name="verticalHeaderDefaultSectionSize">
+               <number>28</number>
+              </attribute>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblTituloPeriodos">
+              <property name="text">
+               <string>Periodos de vibración (s)</string>
+              </property>
+              <property name="tipo" stdset="0">
+               <string>seccion</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tablaPeriodos">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>60</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>60</height>
+               </size>
+              </property>
+              <property name="verticalScrollBarPolicy">
+               <enum>Qt::ScrollBarAlwaysOff</enum>
+              </property>
+              <attribute name="verticalHeaderDefaultSectionSize">
+               <number>28</number>
+              </attribute>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QFrame" name="marcoModelo">
+            <property name="minimumSize">
+             <size>
+              <width>250</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="toolTip">
+             <string>Pórtico con las masas concentradas en cada nivel</string>
+            </property>
+            <property name="tipo" stdset="0">
+             <string>marcoGrafico</string>
+            </property>
+            <layout class="QVBoxLayout" name="layoutModelo">
+             <property name="leftMargin">
+              <number>2</number>
+             </property>
+             <property name="topMargin">
+              <number>2</number>
+             </property>
+             <property name="rightMargin">
+              <number>2</number>
+             </property>
+             <property name="bottomMargin">
+              <number>2</number>
+             </property>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="barraInfo">
+          <layout class="QHBoxLayout" name="layoutInfo">
+           <property name="spacing">
+            <number>24</number>
+           </property>
+           <property name="leftMargin">
+            <number>10</number>
+           </property>
+           <property name="topMargin">
+            <number>6</number>
+           </property>
+           <property name="rightMargin">
+            <number>10</number>
+           </property>
+           <property name="bottomMargin">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lblMasaTotal">
+             <property name="text">
+              <string>Masa total: —</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblPesoTotal">
+             <property name="text">
+              <string>Peso: —</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblAlturaTotal">
+             <property name="text">
+              <string>Altura total: —</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblPeriodoAprox">
+             <property name="text">
+              <string>T aprox.: —</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="espInfo">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabResumen">
+       <attribute name="title">
+        <string>Resumen</string>
+       </attribute>
+       <layout class="QGridLayout" name="layoutResumen">
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>4</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <property name="horizontalSpacing">
+         <number>12</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>4</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="QGroupBox" name="grpResultados">
+          <property name="title">
+           <string>Resultados principales</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutResultados">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QTableWidget" name="tablaResumen">
+             <property name="editTriggers">
+              <set>QAbstractItemView::NoEditTriggers</set>
+             </property>
+             <property name="selectionMode">
+              <enum>QAbstractItemView::NoSelection</enum>
+             </property>
+             <attribute name="verticalHeaderDefaultSectionSize">
+              <number>26</number>
+             </attribute>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QGroupBox" name="grpVerificaciones">
+          <property name="title">
+           <string>Verificaciones de la norma</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutVerificaciones">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QTableWidget" name="tablaVerificaciones">
+             <property name="editTriggers">
+              <set>QAbstractItemView::NoEditTriggers</set>
+             </property>
+             <property name="selectionMode">
+              <enum>QAbstractItemView::NoSelection</enum>
+             </property>
+             <attribute name="verticalHeaderDefaultSectionSize">
+              <number>26</number>
+             </attribute>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblModosResumen">
+             <property name="text">
+              <string>Parámetros espectrales por modo</string>
+             </property>
+             <property name="tipo" stdset="0">
+              <string>seccion</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tablaModosResumen">
+             <property name="editTriggers">
+              <set>QAbstractItemView::NoEditTriggers</set>
+             </property>
+             <property name="selectionMode">
+              <enum>QAbstractItemView::NoSelection</enum>
+             </property>
+             <attribute name="verticalHeaderDefaultSectionSize">
+              <number>26</number>
+             </attribute>
+            </widget>
+           </item>
+           <item>
+            <spacer name="espVerificaciones">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QGroupBox" name="grpCortantesResumen">
+          <property name="title">
+           <string>Combinación modal y cortante real por piso (tonf)</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutCortantesResumen">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QTableWidget" name="tablaCortantesResumen">
+             <property name="editTriggers">
+              <set>QAbstractItemView::NoEditTriggers</set>
+             </property>
+             <property name="selectionMode">
+              <enum>QAbstractItemView::NoSelection</enum>
+             </property>
+             <attribute name="verticalHeaderDefaultSectionSize">
+              <number>26</number>
+             </attribute>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblNotaCombinacion">
+             <property name="text">
+              <string>Vrnc_h = 0.25 · Σ|V| + 0.75 · √(ΣV²)        Vreal = 0.75 · R · Vrnc_h  (0.85 · R si es irregular)</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+             <property name="tipo" stdset="0">
+              <string>ayuda</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="espCortantesResumen">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QGroupBox" name="grpGraficoResumen">
+          <property name="title">
+           <string>Diagrama de cortante real</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutGraficoResumen">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="marcoResumen">
+             <property name="tipo" stdset="0">
+              <string>marcoInterno</string>
+             </property>
+             <layout class="QVBoxLayout" name="layoutMarcoResumen">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabGraficos">
+       <attribute name="title">
+        <string>Gráficos</string>
+       </attribute>
+       <layout class="QGridLayout" name="layoutGraficos">
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>12</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <property name="horizontalSpacing">
+         <number>12</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>12</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="QFrame" name="marcoEspectro">
+          <property name="tipo" stdset="0">
+           <string>marcoGrafico</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutEspectro">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QFrame" name="marcoFormas">
+          <property name="tipo" stdset="0">
+           <string>marcoGrafico</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutFormas">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QFrame" name="marcoCortantes">
+          <property name="tipo" stdset="0">
+           <string>marcoGrafico</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutCortantes">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QFrame" name="marcoReal">
+          <property name="tipo" stdset="0">
+           <string>marcoGrafico</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutReal">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabDerivas">
+       <attribute name="title">
+        <string>Desplazamientos y derivas</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutDerivas">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>12</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="marcoDerivas">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>3</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="tipo" stdset="0">
+           <string>marcoGrafico</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutMarcoDerivas">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablaDerivas">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>120</height>
+           </size>
+          </property>
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>26</number>
+          </attribute>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabAnimacion">
+       <attribute name="title">
+        <string>Animación de modos</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutAnimacion">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>10</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="layoutControlesAnim">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblModoAnim">
+            <property name="text">
+             <string>Modo:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cmbModoAnim">
+            <property name="minimumSize">
+             <size>
+              <width>200</width>
+              <height>0</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnPlay">
+            <property name="minimumSize">
+             <size>
+              <width>110</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Reproducir</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="espAnim1">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>16</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblVelocidad">
+            <property name="text">
+             <string>Velocidad:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSlider" name="sliderVelocidad">
+            <property name="minimumSize">
+             <size>
+              <width>150</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>200</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>10</number>
+            </property>
+            <property name="value">
+             <number>4</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblVelValor">
+            <property name="minimumSize">
+             <size>
+              <width>90</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>1 ciclo cada 2.5 s</string>
+            </property>
+            <property name="tipo" stdset="0">
+             <string>ayuda</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="espAnim2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblAyudaAnim">
+            <property name="text">
+             <string>u(t) = Sd · Γ · X · cos(ωt)</string>
+            </property>
+            <property name="tipo" stdset="0">
+             <string>ayuda</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="marcoAnimacion">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>1</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="tipo" stdset="0">
+           <string>marcoGrafico</string>
+          </property>
+          <layout class="QVBoxLayout" name="layoutMarcoAnimacion">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabTablas">
+       <attribute name="title">
+        <string>Tablas de resultados</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutTablas">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>10</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="layoutSelTabla">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblTabla">
+            <property name="text">
+             <string>Tabla:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="cmbTabla">
+            <property name="minimumSize">
+             <size>
+              <width>320</width>
+              <height>0</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="espTablas">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCopiar">
+            <property name="toolTip">
+             <string>Copiar la tabla al portapapeles para pegarla en Excel</string>
+            </property>
+            <property name="text">
+             <string>Copiar tabla</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablaResultados">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <attribute name="verticalHeaderDefaultSectionSize">
+           <number>26</number>
+          </attribute>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabTiempoHistoria">
+       <attribute name="title">
+        <string>Tiempo-historia · Pisco 2007</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutTH">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>10</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="barraTH">
+          <layout class="QHBoxLayout" name="layoutBarraTH">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <property name="leftMargin">
+            <number>10</number>
+           </property>
+           <property name="topMargin">
+            <number>7</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>7</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lblRegistroTH">
+             <property name="text">
+              <string>Registro:</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbRegistro">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <horstretch>1</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>220</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>Registro de aceleraciones de la Red Acelerográfica del CISMID-UNI</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnCargarRegistro">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>30</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>36</width>
+               <height>16777215</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>Cargar otro registro descargado de la base de datos del CISMID (REDACIS)</string>
+             </property>
+             <property name="text">
+              <string></string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbComponente">
+             <property name="minimumSize">
+              <size>
+               <width>170</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>Componente horizontal que se aplica en la dirección de análisis del modelo</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbEscala">
+             <property name="minimumSize">
+              <size>
+               <width>215</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>Usar el registro tal como se midió o escalarlo al espectro de la E.030-2026 (art. 47.5)</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>Registro real (sin escalar)</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Escalado E.030-2026 (art. 47.5)</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <spacer name="espTH1">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Fixed</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>6</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnCalcularTH">
+             <property name="minimumSize">
+              <size>
+               <width>205</width>
+               <height>30</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>Ejecutar el análisis tiempo-historia lineal y no lineal con OpenSeesPy (F6)</string>
+             </property>
+             <property name="text">
+              <string>Calcular tiempo-historia</string>
+             </property>
+             <property name="rol" stdset="0">
+              <string>primario</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnExportarTH">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>30</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string>Guardar el reporte en Excel y PDF, las figuras y la animación del sismo</string>
+             </property>
+             <property name="text">
+              <string>Exportar...</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layoutTarjetasTH">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTabWidget" name="tabsTH">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>1</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          <widget class="QWidget" name="subRegistro">
+           <attribute name="title">
+            <string>Registro sísmico</string>
+           </attribute>
+           <layout class="QGridLayout" name="layoutSubRegistro" rowstretch="1,1" columnstretch="1,1">
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>8</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>8</number>
+            </property>
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QFrame" name="marcoAcelerograma">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutAcelerograma">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QGroupBox" name="grpFicha">
+              <property name="title">
+               <string>Datos del registro (CISMID-UNI)</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutFicha">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QTableWidget" name="tablaFicha">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::NoSelection</enum>
+                 </property>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>24</number>
+                 </attribute>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblFuenteRegistro">
+                 <property name="text">
+                  <string>Fuente: Red Acelerográfica del CISMID-UNI (REDACIS)</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::RichText</enum>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="openExternalLinks">
+                  <bool>true</bool>
+                 </property>
+                 <property name="tipo" stdset="0">
+                  <string>ayuda</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QFrame" name="marcoFourier">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutFourier">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QFrame" name="marcoEspectrosTH">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutEspectrosTH">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="subRespuesta">
+           <attribute name="title">
+            <string>Respuesta del edificio</string>
+           </attribute>
+           <layout class="QGridLayout" name="layoutSubRespuesta" rowstretch="1,1" columnstretch="3,2">
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>8</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>8</number>
+            </property>
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QFrame" name="marcoDesplTH">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutDesplTH">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QFrame" name="marcoHisteresis">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutHisteresis">
+               <property name="spacing">
+                <number>2</number>
+               </property>
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>6</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="layoutPisoHist">
+                 <property name="spacing">
+                  <number>6</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>8</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="lblPisoHist">
+                   <property name="text">
+                    <string>Entrepiso:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="cmbPisoHist">
+                   <property name="minimumSize">
+                    <size>
+                     <width>150</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                   <property name="toolTip">
+                    <string>Entrepiso cuyo lazo histerético se muestra</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="espHist">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QFrame" name="marcoDerivasTH">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutDerivasTH">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QFrame" name="marcoCortantesTH">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutCortantesTH">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="subAnimacion">
+           <attribute name="title">
+            <string>Animación del sismo</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="layoutSubAnimacion">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>8</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>8</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="layoutControlesTH">
+              <property name="spacing">
+               <number>8</number>
+              </property>
+              <item>
+               <widget class="QPushButton" name="btnPlayTH">
+                <property name="minimumSize">
+                 <size>
+                  <width>110</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Reproducir</string>
+                </property>
+                <property name="checkable">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="espAnimTH1">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>12</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblModeloAnim">
+                <property name="text">
+                 <string>Mostrar:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="cmbModeloAnim">
+                <property name="minimumSize">
+                 <size>
+                  <width>170</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <item>
+                 <property name="text">
+                  <string>Análisis no lineal</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Análisis lineal</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblVelTH">
+                <property name="text">
+                 <string>Velocidad:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="cmbVelocidadTH">
+                <property name="minimumSize">
+                 <size>
+                  <width>150</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="currentIndex">
+                 <number>1</number>
+                </property>
+                <item>
+                 <property name="text">
+                  <string>× 0.5 (cámara lenta)</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>× 1 (tiempo real)</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>× 2</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>× 4</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>× 8</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <spacer name="espAnimTH2">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>12</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QSlider" name="sliderTiempoTH">
+                <property name="toolTip">
+                 <string>Mover el instante del sismo</string>
+                </property>
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblTiempoTH">
+                <property name="minimumSize">
+                 <size>
+                  <width>110</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>t = 0.00 s</string>
+                </property>
+                <property name="tipo" stdset="0">
+                 <string>ayuda</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="marcoAnimacionTH">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>1</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutMarcoAnimacionTH">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="subResultadosTH">
+           <attribute name="title">
+            <string>Resultados y verificación E.030-2026</string>
+           </attribute>
+           <layout class="QGridLayout" name="layoutSubResultados" columnstretch="1,1">
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>8</number>
+            </property>
+            <property name="horizontalSpacing">
+             <number>12</number>
+            </property>
+            <property name="verticalSpacing">
+             <number>4</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QGroupBox" name="grpResumenTH">
+              <property name="title">
+               <string>Resumen: análisis lineal y no lineal</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutResumenTH">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QTableWidget" name="tablaResumenTH">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::NoSelection</enum>
+                 </property>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>26</number>
+                 </attribute>
+                </widget>
+               </item>
+               <item>
+                <spacer name="espResumenTH">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QGroupBox" name="grpVerifTH">
+              <property name="title">
+               <string>Verificación NTE E.030-2026 (arts. 47 a 51)</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutVerifTH">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QTableWidget" name="tablaVerifTH">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::NoSelection</enum>
+                 </property>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>26</number>
+                 </attribute>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblNotaTH">
+                 <property name="text">
+                  <string>Con un solo registro el análisis es de verificación y referencial: para fines de diseño la norma pide como mínimo siete pares de registros (art. 47.1) y usar el promedio de los resultados (art. 49.1). El análisis tiempo-historia complementa al modal espectral, no lo reemplaza (arts. 32.3 y 46.1).</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="tipo" stdset="0">
+                  <string>ayuda</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="espVerifTH">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="1" column="0" colspan="2">
+             <widget class="QGroupBox" name="grpPisosTH">
+              <property name="title">
+               <string>Respuesta máxima por entrepiso</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutPisosTH">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QTableWidget" name="tablaPisosTH">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::NoSelection</enum>
+                 </property>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>26</number>
+                 </attribute>
+                </widget>
+               </item>
+               <item>
+                <spacer name="espPisosTH">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="subMetodoTH">
+           <attribute name="title">
+            <string>Modelo y método numérico</string>
+           </attribute>
+           <layout class="QGridLayout" name="layoutSubMetodo" rowstretch="0,3,2" columnstretch="3,2">
+            <property name="leftMargin">
+             <number>8</number>
+            </property>
+            <property name="topMargin">
+             <number>4</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>8</number>
+            </property>
+            <property name="horizontalSpacing">
+             <number>12</number>
+            </property>
+            <property name="verticalSpacing">
+             <number>4</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QGroupBox" name="grpParametrosTH">
+              <property name="title">
+               <string>Parámetros del análisis</string>
+              </property>
+              <layout class="QGridLayout" name="layoutParametrosTH" columnstretch="0,1,0,1,0,1">
+               <property name="horizontalSpacing">
+                <number>10</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>6</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblMetodo">
+                 <property name="text">
+                  <string>Integración</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1" colspan="5">
+                <widget class="QComboBox" name="cmbMetodo">
+                 <property name="minimumSize">
+                  <size>
+                   <width>360</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Método de integración paso a paso de OpenSees (Δt = intervalo del registro)</string>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Newmark · aceleración promedio (γ = 1/2, β = 1/4)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Newmark · aceleración lineal (γ = 1/2, β = 1/6)</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblAmort">
+                 <property name="text">
+                  <string>Amortiguamiento ξ</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QDoubleSpinBox" name="spinAmort">
+                 <property name="minimumSize">
+                  <size>
+                   <width>95</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Amortiguamiento de Rayleigh en los modos 1 y 3. La E.030-2026 permite como máximo 5 % (art. 48.5)</string>
+                 </property>
+                 <property name="suffix">
+                  <string> %</string>
+                 </property>
+                 <property name="decimals">
+                  <number>1</number>
+                 </property>
+                 <property name="minimum">
+                  <double>0.500000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>5.000000000000000</double>
+                 </property>
+                 <property name="singleStep">
+                  <double>0.500000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>5.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="2">
+                <widget class="QLabel" name="lblOmega">
+                 <property name="text">
+                  <string>Sobrerresistencia Ω</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="3">
+                <widget class="QDoubleSpinBox" name="spinOmega">
+                 <property name="minimumSize">
+                  <size>
+                   <width>95</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Resistencia real de cada entrepiso / cortante de diseño (Vy = Ω·V diseño). Valores usuales: 2 a 3 en pórticos de concreto armado</string>
+                 </property>
+                 <property name="decimals">
+                  <number>2</number>
+                 </property>
+                 <property name="minimum">
+                  <double>1.000000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>5.000000000000000</double>
+                 </property>
+                 <property name="singleStep">
+                  <double>0.100000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>2.500000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="4">
+                <widget class="QLabel" name="lblAlfa">
+                 <property name="text">
+                  <string>Post-fluencia α</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="5">
+                <widget class="QDoubleSpinBox" name="spinAlfa">
+                 <property name="minimumSize">
+                  <size>
+                   <width>95</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Rigidez después de la fluencia / rigidez inicial del entrepiso (material Steel01)</string>
+                 </property>
+                 <property name="decimals">
+                  <number>3</number>
+                 </property>
+                 <property name="minimum">
+                  <double>0.000000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>0.200000000000000</double>
+                 </property>
+                 <property name="singleStep">
+                  <double>0.010000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>0.030000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0" colspan="6">
+                <widget class="QLabel" name="lblNotaParametros">
+                 <property name="text">
+                  <string>Δt del registro · Newton-Raphson en cada paso · Rayleigh en los modos 1 y 3 (máx. 5 %, art. 48.5) · Vy = Ω·V diseño</string>
+                 </property>
+                 <property name="tipo" stdset="0">
+                  <string>ayuda</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0" colspan="6">
+                <layout class="QHBoxLayout" name="layoutBotonFuente">
+                 <item>
+                  <spacer name="espFuente">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btnFuenteRegistro">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                   <property name="toolTip">
+                    <string>Ver la fuente del registro (CISMID-UNI) y el método numérico usado</string>
+                   </property>
+                   <property name="text">
+                    <string>Fuente del registro y método...</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QGroupBox" name="grpDatosTH">
+              <property name="title">
+               <string>Método numérico y datos del análisis</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutDatosTH">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QTableWidget" name="tablaDatosTH">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::NoSelection</enum>
+                 </property>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>26</number>
+                 </attribute>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QGroupBox" name="grpPeriodosTH">
+              <property name="title">
+               <string>Periodos: modelo dinámico (datos) y modelo de OpenSees</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutPeriodosTH">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QTableWidget" name="tablaPeriodosTH">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::NoSelection</enum>
+                 </property>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>26</number>
+                 </attribute>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="0" column="1" rowspan="3">
+             <widget class="QFrame" name="marcoModeloTH">
+              <property name="tipo" stdset="0">
+               <string>marcoGrafico</string>
+              </property>
+              <layout class="QVBoxLayout" name="layoutModeloTH">
+               <property name="leftMargin">
+                <number>2</number>
+               </property>
+               <property name="topMargin">
+                <number>2</number>
+               </property>
+               <property name="rightMargin">
+                <number>2</number>
+               </property>
+               <property name="bottomMargin">
+                <number>2</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1440</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuArchivo">
+    <property name="title">
+     <string>Archivo</string>
+    </property>
+    <addaction name="actionCargar"/>
+    <addaction name="actionGuardarDatos"/>
+    <addaction name="actionEjemplo"/>
+    <addaction name="separator"/>
+    <addaction name="actionExportar"/>
+    <addaction name="separator"/>
+    <addaction name="actionSalir"/>
+   </widget>
+   <widget class="QMenu" name="menuAnalisis">
+    <property name="title">
+     <string>Análisis</string>
+    </property>
+    <addaction name="actionCalcular"/>
+    <addaction name="actionCalcularTH"/>
+   </widget>
+   <widget class="QMenu" name="menuAyuda">
+    <property name="title">
+     <string>Ayuda</string>
+    </property>
+    <addaction name="actionFormato"/>
+    <addaction name="actionAyudaTH"/>
+    <addaction name="separator"/>
+    <addaction name="actionAcerca"/>
+   </widget>
+   <addaction name="menuArchivo"/>
+   <addaction name="menuAnalisis"/>
+   <addaction name="menuAyuda"/>
+  </widget>
+  <widget class="QToolBar" name="barraHerramientas">
+   <property name="windowTitle">
+    <string>Barra de herramientas</string>
+   </property>
+   <property name="movable">
+    <bool>false</bool>
+   </property>
+   <property name="iconSize">
+    <size>
+     <width>20</width>
+     <height>20</height>
+    </size>
+   </property>
+   <property name="toolButtonStyle">
+    <enum>Qt::ToolButtonTextBesideIcon</enum>
+   </property>
+   <property name="floatable">
+    <bool>false</bool>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionCargar"/>
+   <addaction name="actionGuardarDatos"/>
+   <addaction name="actionEjemplo"/>
+   <addaction name="separator"/>
+   <addaction name="actionCalcular"/>
+   <addaction name="actionCalcularTH"/>
+   <addaction name="separator"/>
+   <addaction name="actionExportar"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionCargar">
+   <property name="text">
+    <string>Cargar datos...</string>
+   </property>
+   <property name="iconText">
+    <string>Cargar datos</string>
+   </property>
+   <property name="toolTip">
+    <string>Cargar datos desde un archivo Excel o CSV (Ctrl+O)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
+  </action>
+  <action name="actionGuardarDatos">
+   <property name="text">
+    <string>Guardar datos del modelo...</string>
+   </property>
+   <property name="iconText">
+    <string>Guardar</string>
+   </property>
+   <property name="toolTip">
+    <string>Guardar los datos del modelo (Ctrl+S)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="actionEjemplo">
+   <property name="text">
+    <string>Cargar ejemplo (5 pisos)</string>
+   </property>
+   <property name="iconText">
+    <string>Ejemplo</string>
+   </property>
+   <property name="toolTip">
+    <string>Cargar el edificio de 5 pisos del Entregable 1</string>
+   </property>
+  </action>
+  <action name="actionExportar">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Exportar resultados...</string>
+   </property>
+   <property name="iconText">
+    <string>Exportar</string>
+   </property>
+   <property name="toolTip">
+    <string>Exportar reporte Excel, PDF, figuras y animaciones (Ctrl+E)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+E</string>
+   </property>
+  </action>
+  <action name="actionSalir">
+   <property name="text">
+    <string>Salir</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
+  <action name="actionCalcular">
+   <property name="text">
+    <string>Calcular análisis</string>
+   </property>
+   <property name="iconText">
+    <string>Calcular</string>
+   </property>
+   <property name="toolTip">
+    <string>Ejecutar el análisis modal espectral (F5)</string>
+   </property>
+   <property name="shortcut">
+    <string>F5</string>
+   </property>
+  </action>
+  <action name="actionCalcularTH">
+   <property name="text">
+    <string>Análisis tiempo-historia (OpenSeesPy)</string>
+   </property>
+   <property name="iconText">
+    <string>Tiempo-historia</string>
+   </property>
+   <property name="toolTip">
+    <string>Análisis tiempo-historia lineal y no lineal con el registro sísmico (F6)</string>
+   </property>
+   <property name="shortcut">
+    <string>F6</string>
+   </property>
+  </action>
+  <action name="actionFormato">
+   <property name="text">
+    <string>Formato del archivo de datos</string>
+   </property>
+  </action>
+  <action name="actionAyudaTH">
+   <property name="text">
+    <string>Tiempo-historia: fuente del registro y método numérico</string>
+   </property>
+  </action>
+  <action name="actionAcerca">
+   <property name="text">
+    <string>Acerca de</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>actionSalir</sender>
+   <signal>triggered()</signal>
+   <receiver>VentanaPrincipal</receiver>
+   <slot>close()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>-1</x>
+     <y>-1</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>719</x>
+     <y>439</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>
