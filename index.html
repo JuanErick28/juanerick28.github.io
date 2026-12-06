@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Erick Castro Cornejo | Ingeniería Sísmica y Estructural</title>
+<meta name="description" content="Portafolio de Juan Erick Castro Cornejo, estudiante de Ingeniería Civil de la UNI. Dinámica estructural, ingeniería sismorresistente y programación en Python.">
+<meta property="og:title" content="Juan Erick Castro Cornejo | Ingeniería Sísmica y Estructural">
+<meta property="og:description" content="Dinámica estructural · Ingeniería sismorresistente · Python + OpenSeesPy">
+<meta property="og:image" content="assets/erick.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M6 34h10l5-14 7 26 6-20 5 12 4-4h15' fill='none' stroke='%23ffb547' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0b1222; --panel:#0f1830; --panel2:#132042;
+  --line:rgba(148,170,220,.14); --line2:rgba(148,170,220,.26);
+  --ink:#e8eefc; --ink2:#a9b6d3; --ink3:#7584a6;
+  --amber:#ffb547; --amber2:#ff8a3d; --cyan:#4fd8ff; --red:#ff5d6c; --green:#5be3a3;
+  --r:18px;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--amber);color:#111}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.mono{font-family:var(--mono)}
+/* grid paper background */
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);opacity:.5}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(255,181,71,.10),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(79,216,255,.07),transparent 60%)}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(7,11,22,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;letter-spacing:.02em}
+.logo svg{width:30px;height:30px}
+.navlinks{display:flex;gap:4px}
+.navlinks a{font-size:14px;color:var(--ink2);padding:8px 12px;border-radius:10px;transition:.2s}
+.navlinks a:hover,.navlinks a.on{color:var(--ink);background:rgba(255,255,255,.06)}
+.burger{display:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px}
+@media(max-width:900px){
+  .navlinks{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:rgba(7,11,22,.97);padding:12px 4vw 20px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s}
+  .navlinks.open{transform:none}
+  .burger{display:block}
+}
+
+/* ---------- HERO ---------- */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+#seis{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--amber);border:1px solid rgba(255,181,71,.35);background:rgba(255,181,71,.07);padding:6px 12px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(91,227,163,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(91,227,163,.6)}80%,100%{box-shadow:0 0 0 10px rgba(91,227,163,0)}}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.025em;margin:22px 0 18px}
+h1 .grad{background:linear-gradient(100deg,var(--amber) 0%,var(--amber2) 45%,var(--cyan) 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--head);font-size:clamp(18px,2.2vw,24px);color:var(--ink2);min-height:1.6em}
+.role b{color:var(--ink);font-weight:500}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--amber);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--ink2);max-width:600px;margin:20px 0 30px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:13px 20px;border-radius:12px;border:1px solid var(--line2);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;cursor:pointer}
+.btn svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#1a1206;border-color:transparent;box-shadow:0 10px 30px -10px rgba(255,138,61,.6)}
+.btn.pri:hover{box-shadow:0 16px 40px -12px rgba(255,138,61,.8)}
+.btn.ghost{background:rgba(255,255,255,.03)}
+.btn.ghost:hover{border-color:var(--cyan);background:rgba(79,216,255,.06)}
+
+.portrait{position:relative;justify-self:center;width:min(380px,80vw);aspect-ratio:1}
+.portrait .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,181,71,.45);animation:wave 3.6s cubic-bezier(.2,.6,.3,1) infinite}
+.portrait .ring:nth-child(2){animation-delay:1.2s}.portrait .ring:nth-child(3){animation-delay:2.4s}
+@keyframes wave{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.portrait .frame{position:absolute;inset:0;border-radius:50%;padding:6px;background:conic-gradient(from 0deg,var(--amber),var(--cyan),var(--amber2),var(--amber));animation:spin 9s linear infinite}
+.portrait .frame::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);border-radius:50%;object-fit:cover;z-index:2;filter:saturate(1.05) contrast(1.03)}
+.badge{position:absolute;z-index:3;background:rgba(15,24,48,.88);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 18px 40px -18px #000;animation:float 6s ease-in-out infinite}
+.badge b{display:block;font-family:var(--head);font-size:20px;color:var(--amber);line-height:1.1}
+.badge.b1{left:-8%;top:12%}.badge.b2{right:-10%;top:46%;animation-delay:-2s}.badge.b3{left:2%;bottom:2%;animation-delay:-4s}
+.badge.b2 b{color:var(--cyan)}.badge.b3 b{color:var(--green)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:1;font-family:var(--mono);font-size:11px;color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:8px;letter-spacing:.2em}
+.scrollhint i{width:22px;height:36px;border:1.5px solid var(--ink3);border-radius:12px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:var(--amber);border-radius:2px;animation:sh 1.8s infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.portrait{order:-1;width:min(270px,66vw)}.badge{padding:7px 10px;font-size:11px}.badge b{font-size:15px}.badge.b1{left:-14%;top:auto;bottom:4%}.badge.b2{right:-16%;top:6%}.badge.b3{display:none}#seis{opacity:.4}}
+
+/* ---------- STATS ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-10px;position:relative;z-index:2}
+.stat{background:var(--bg2);padding:26px 24px}
+.stat .n{font-family:var(--head);font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.02em}
+.stat .n small{font-size:.5em;color:var(--ink3);font-weight:500;margin-left:2px}
+.stat p{color:var(--ink2);font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:110px 0 40px;position:relative}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--amber);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1.5px;background:var(--amber)}
+h2{font-family:var(--head);font-size:clamp(30px,4.2vw,48px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 18px}
+.sub{color:var(--ink2);max-width:720px;font-size:17px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;margin-top:36px}
+.about p{color:var(--ink2);margin-bottom:16px}
+.about p strong{color:var(--ink);font-weight:600}
+.passions{display:grid;gap:12px}
+.pass{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);border-radius:14px;transition:.25s}
+.pass:hover{border-color:rgba(255,181,71,.45);transform:translateX(4px)}
+.pass .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,181,71,.1);color:var(--amber)}
+.pass .ic svg{width:22px;height:22px}
+.pass h4{font-family:var(--head);font-size:16px;font-weight:500}
+.pass p{font-size:14px;color:var(--ink3);margin:0}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+
+/* ---------- FEATURED PROJECT ---------- */
+.feature{margin-top:40px;border:1px solid var(--line2);border-radius:24px;background:linear-gradient(160deg,rgba(19,32,66,.9),rgba(11,18,34,.9));overflow:hidden;position:relative}
+.feature::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(120deg,rgba(255,181,71,.6),transparent 35%,transparent 65%,rgba(79,216,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.fhead{padding:34px 36px 6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
+.fhead h3{font-family:var(--head);font-size:clamp(24px,2.8vw,32px);line-height:1.15;max-width:700px}
+.pill{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);margin:0 6px 6px 0;background:rgba(255,255,255,.03)}
+.pill.hot{color:#1a1206;background:var(--amber);border-color:transparent;font-weight:600}
+.meta{font-family:var(--mono);font-size:12.5px;color:var(--ink3);margin-top:10px}
+.tabs{display:flex;gap:6px;padding:20px 36px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;color:var(--ink3);font-family:var(--head);font-size:15px;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--amber);border-color:var(--amber)}
+.tpanel{display:none;padding:30px 36px 36px;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center;animation:fade .5s}
+.tpanel.on{display:grid}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tpanel h4{font-family:var(--head);font-size:21px;margin-bottom:10px}
+.tpanel p{color:var(--ink2);margin-bottom:14px}
+.checks{list-style:none;display:grid;gap:9px;margin-top:6px}
+.checks li{display:flex;gap:10px;color:var(--ink2);font-size:15px}
+.checks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:5px;background:rgba(91,227,163,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235be3a3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.viz{background:#060a14;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.viz .vt{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.viz .vt .live{color:var(--red);display:flex;align-items:center;gap:6px}
+.viz .vt .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(1) infinite}
+.viz canvas{width:100%;display:block}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ctrls label{font-family:var(--mono);font-size:11px;color:var(--ink3);display:flex;flex-direction:column;gap:4px}
+.ctrls select{background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;font-family:var(--mono);font-size:12px}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.readout div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.readout span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+.readout b{font-family:var(--mono);font-size:15px;color:var(--amber);font-weight:400}
+.note{font-size:11.5px;color:var(--ink3);margin-top:8px;font-style:italic}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.kpi{background:rgba(7,11,22,.55);padding:20px 22px}
+.kpi b{display:block;font-family:var(--head);font-size:26px;color:var(--ink)}
+.kpi span{font-size:13px;color:var(--ink3)}
+.code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#c9d4ee;background:#060a14;border:1px solid var(--line);border-radius:16px;padding:18px 18px;overflow:auto;white-space:pre}
+.code .k{color:#ff8fb1}.code .f{color:var(--cyan)}.code .s{color:var(--green)}.code .c{color:#5b6a8c}.code .n{color:var(--amber)}
+.gui{background:#0c1426;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.gui .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#101b33;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.gui .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.gui .bar i:nth-child(2){background:#febc2e}.gui .bar i:nth-child(3){background:#28c840;margin-right:8px}
+.gui .body{display:grid;grid-template-columns:120px 1fr;min-height:250px}
+.gui .side{border-right:1px solid var(--line);padding:10px;display:grid;gap:6px;align-content:start}
+.gui .side span{font-family:var(--mono);font-size:10.5px;padding:6px 8px;border-radius:6px;color:var(--ink3);background:rgba(255,255,255,.03)}
+.gui .side span.on{background:rgba(255,181,71,.15);color:var(--amber)}
+.gui .main{padding:10px}
+@media(max-width:900px){.tpanel{grid-template-columns:1fr;padding:24px 22px}.tabs,.fhead{padding-left:22px;padding-right:22px}.kpis{grid-template-columns:repeat(2,1fr)}}
+
+/* other projects */
+.projs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:26px}
+.proj{position:relative;border:1px solid var(--line);border-radius:20px;padding:28px;background:linear-gradient(180deg,rgba(19,32,66,.55),rgba(11,18,34,.4));overflow:hidden;transition:transform .35s,border-color .35s}
+.proj:hover{transform:translateY(-6px);border-color:rgba(79,216,255,.45)}
+.proj .art{height:170px;margin:-28px -28px 22px;border-bottom:1px solid var(--line);background:#060a14;position:relative;overflow:hidden}
+.proj .art svg{width:100%;height:100%}
+.proj h3{font-family:var(--head);font-size:21px;line-height:1.25;margin-bottom:8px}
+.proj p{color:var(--ink2);font-size:15px;margin-bottom:12px}
+.proj ul{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+.proj li{font-size:14.5px;color:var(--ink2);padding-left:18px;position:relative}
+.proj li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:2px;background:var(--cyan)}
+@media(max-width:900px){.projs{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{position:relative;margin-top:34px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--amber),var(--cyan),transparent)}
+.tli{position:relative;padding:4px 0 34px}
+.tli::before{content:"";position:absolute;left:-31px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2.5px solid var(--amber);box-shadow:0 0 0 5px rgba(255,181,71,.12)}
+.tli .when{font-family:var(--mono);font-size:12.5px;color:var(--amber)}
+.tli h3{font-family:var(--head);font-size:21px;margin:4px 0 2px}
+.tli .org{color:var(--ink3);font-size:14.5px;margin-bottom:10px}
+.tli p{color:var(--ink2);font-size:15px;max-width:820px;margin-bottom:6px}
+.tli p b{color:var(--ink);font-weight:600}
+
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.award{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg2);cursor:zoom-in;transition:transform .35s,box-shadow .35s;position:relative}
+.award:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -30px rgba(255,181,71,.45)}
+.award .im{aspect-ratio:1.42;background:#fff;overflow:hidden}
+.award .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.award:hover .im img{transform:scale(1.05)}
+.award .tx{padding:18px 20px 22px}
+.medal{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:20px;color:#1a1206;background:radial-gradient(circle at 30% 30%,#ffe3a6,var(--amber) 55%,#c97a12);box-shadow:0 8px 20px -6px rgba(0,0,0,.6),inset 0 -3px 6px rgba(0,0,0,.2)}
+.medal.silver{background:radial-gradient(circle at 30% 30%,#fff,#cfd6e4 55%,#8a95ab)}
+.medal.star{background:radial-gradient(circle at 30% 30%,#c6f7ff,var(--cyan) 55%,#1f8fb3)}
+.award h3{font-family:var(--head);font-size:18px;line-height:1.3;margin-bottom:6px}
+.award p{font-size:14px;color:var(--ink2)}
+@media(max-width:900px){.awards{grid-template-columns:1fr}}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+.card{border:1px solid var(--line);border-radius:20px;padding:28px;background:linear-gradient(180deg,rgba(19,32,66,.5),rgba(11,18,34,.35))}
+.card h3{font-family:var(--head);font-size:21px;margin-bottom:4px}
+.card .org{color:var(--ink3);font-size:14.5px;margin-bottom:16px}
+.card p{color:var(--ink2);font-size:15px;margin-bottom:10px}
+.prog{margin:18px 0 8px}
+.prog .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--amber2));transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.prog .plb{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--ink3);margin-top:6px}
+.grade{display:grid;grid-template-columns:1fr 46px;gap:4px 12px;align-items:center;margin-bottom:10px}
+.grade span{font-size:14px;color:var(--ink2)}
+.grade b{font-family:var(--mono);font-weight:400;color:var(--amber);text-align:right;font-size:14px}
+.grade .bar{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.grade .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#7aa8ff);border-radius:99px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:900px){.edu{grid-template-columns:1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.skill h3{font-family:var(--head);font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skill h3 i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(79,216,255,.1);color:var(--cyan);font-style:normal;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13px;padding:6px 11px;border-radius:9px;border:1px solid var(--line2);color:var(--ink2);background:rgba(255,255,255,.025);transition:.2s}
+.chip:hover{border-color:var(--amber);color:var(--ink);transform:translateY(-2px)}
+@media(max-width:900px){.skills{grid-template-columns:1fr}}
+
+/* certificates */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 24px}
+.fbtn{background:rgba(255,255,255,.03);border:1px solid var(--line2);color:var(--ink2);font-size:14px;padding:9px 15px;border-radius:99px;cursor:pointer;transition:.2s;font-family:var(--body)}
+.fbtn:hover{color:var(--ink);border-color:var(--ink3)}
+.fbtn.on{background:var(--amber);border-color:var(--amber);color:#1a1206;font-weight:600}
+.fbtn small{opacity:.7;margin-left:4px;font-family:var(--mono)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.cert{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);cursor:zoom-in;transition:transform .3s,border-color .3s,opacity .35s;display:flex;flex-direction:column}
+.cert:hover{transform:translateY(-5px);border-color:rgba(255,181,71,.5)}
+.cert.hide{display:none}
+.cert .im{aspect-ratio:1.42;background:#f4f4f4;overflow:hidden;position:relative}
+.cert .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.cert .im.tall img{object-fit:contain;background:#fff}
+.cert:hover .im img{transform:scale(1.06)}
+.cert .tx{padding:13px 15px 15px;flex:1;display:flex;flex-direction:column;gap:4px}
+.cert h4{font-size:14px;font-weight:600;line-height:1.35}
+.cert .is{font-size:12.5px;color:var(--ink3)}
+.cert .tg{margin-top:auto;padding-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.cert .tg span{font-family:var(--mono);font-size:10.5px;color:var(--amber);background:rgba(255,181,71,.08);border-radius:6px;padding:3px 7px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lb.open{display:flex;animation:fade .3s}
+.lb figure{max-width:min(1100px,92vw);max-height:92vh;display:flex;flex-direction:column;gap:12px;align-items:center}
+.lb img{max-height:80vh;width:auto;border-radius:10px;box-shadow:0 30px 80px -20px #000;background:#fff}
+.lb figcaption{text-align:center;color:var(--ink2);font-size:14.5px}
+.lb figcaption b{color:var(--ink);display:block;font-size:16px}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid var(--line2);color:var(--ink);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:22px;display:grid;place-items:center;transition:.2s}
+.lb button:hover{background:var(--amber);color:#111}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%;transform:translateY(-50%)}.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+
+/* contact */
+.contact{margin:110px auto 0;border:1px solid var(--line2);border-radius:28px;padding:56px 40px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(600px 300px at 50% 0%,rgba(255,181,71,.13),transparent 70%),var(--bg2)}
+.contact h2{margin-top:10px}
+.contact .sub{margin:0 auto 28px}
+.contact .btns{justify-content:center}
+footer{padding:40px 0 50px;text-align:center;color:var(--ink3);font-size:13.5px}
+footer .mono{font-size:12px}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;cursor:pointer}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--amber);color:#111}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#hero" class="logo" aria-label="Inicio">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f1830" stroke="rgba(255,181,71,.5)"/><path d="M6 34h10l5-14 7 26 6-20 5 12 4-4h15" fill="none" stroke="#ffb547" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Erick Castro
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#reconocimientos">Premios</a>
+      <a href="#formacion">Formación</a>
+      <a href="#certificados">Certificados</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header id="hero">
+  <canvas id="seis" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag reveal"><span class="dot"></span>Ingeniería Civil · UNI · Lima, Perú</span>
+      <h1 class="reveal d1">Juan Erick<br><span class="grad">Castro Cornejo</span></h1>
+      <div class="role reveal d2"><span id="typed"></span><span class="caret"></span></div>
+      <p class="lead reveal d3">Estudio el 8.° ciclo de Ingeniería Civil en la UNI y estoy en el <strong style="color:var(--ink)">Décimo Superior</strong> de mi facultad. Me encanta entender cómo se mueve un edificio cuando tiembla, y por eso junto la dinámica estructural con la programación: hice en Python mi propio software de análisis sísmico.</p>
+      <div class="btns reveal d4">
+        <a class="btn pri" href="#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg>Ver proyectos</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/juan-erick-castro-cornejo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg>LinkedIn</a>
+        <a class="btn ghost" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contacto</a>
+      </div>
+    </div>
+    <div class="portrait reveal d2">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <div class="frame"></div>
+      <img src="assets/erick.jpg" alt="Juan Erick Castro Cornejo">
+      <div class="badge b1"><b>Top 10</b>de 157 en la FIC</div>
+      <div class="badge b2"><b>1.er puesto</b>CONCEPMI 2026</div>
+      <div class="badge b3"><b>ACI</b>Student Ambassador</div>
+    </div>
+  </div>
+  <div class="scrollhint"><i></i>SCROLL</div>
+</header>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><div class="n"><span data-count="10">0</span><small>/157</small></div><p>Puesto en el orden de mérito · Décimo Superior</p></div>
+    <div class="stat"><div class="n"><span data-count="2">0</span><small>premios</small></div><p>En competencias de dirección de proyectos, 2026</p></div>
+    <div class="stat"><div class="n"><span data-count="2700">0</span><small>+ h</small></div><p>De formación complementaria certificada</p></div>
+    <div class="stat"><div class="n"><span data-count="35">0</span><small>docs</small></div><p>Certificados y constancias en este portafolio</p></div>
+  </div>
+</div>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="kicker reveal">Sobre mí</div>
+    <h2 class="reveal d1">Ingeniería sísmica,<br>con código y con laboratorio.</h2>
+    <div class="about">
+      <div class="reveal d2">
+        <p>Soy estudiante de Ingeniería Civil en la <strong>Universidad Nacional de Ingeniería</strong>, en el Décimo Superior de la facultad (puesto 10 de 157). Mi vocación es la <strong>dinámica estructural y la ingeniería sismorresistente</strong>, el campo en el que quiero especializarme y hacer mi tesis.</p>
+        <p>Me motiva la <strong>investigación experimental</strong>, sobre todo en concreto armado, así como el <strong>aislamiento sísmico</strong> y los nuevos materiales y elementos estructurales que hoy se vienen desarrollando.</p>
+        <p>Complemento mi formación con la <strong>programación y la inteligencia artificial</strong>. Desarrollé en Python un software propio de análisis sísmico, y quiero aplicarlo al procesamiento de datos de ensayos.</p>
+        <p>Disfruto la oratoria, el trabajo en equipo y liderar para resolver problemas. Esas habilidades me llevaron a ganar <strong>dos premios</strong> en competencias estudiantiles de dirección de proyectos en 2026.</p>
+      </div>
+      <div class="passions">
+        <div class="pass reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg></div><div><h4>Dinámica estructural</h4><p>Respuesta de edificios ante registros sísmicos reales</p></div></div>
+        <div class="pass reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="1"/><path d="M4 19h16M7 16v3M17 16v3M9 19c0 1 1 2 3 2s3-1 3-2"/></svg></div><div><h4>Aislamiento sísmico</h4><p>Proteger la estructura separándola del movimiento del suelo</p></div></div>
+        <div class="pass reveal d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 001.3 2h13.4A1.5 1.5 0 0020 19l-6-10V3"/><path d="M7 15h10"/></svg></div><div><h4>Ensayos y nuevos materiales</h4><p>Comprobar en laboratorio el comportamiento real del concreto</p></div></div>
+        <div class="pass reveal d4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><div><h4>Python + IA</h4><p>Automatizar análisis y procesar datos de ingeniería</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section id="proyectos">
+  <div class="wrap">
+    <div class="kicker reveal">Proyectos de ingeniería</div>
+    <h2 class="reveal d1">Del espectro de la norma<br>al edificio en movimiento.</h2>
+    <p class="sub reveal d2">Proyectos de análisis sísmico y diseño estructural, desde un software propio en Python hasta un edificio de concreto armado diseñado en ETABS.</p>
+
+    <article class="feature reveal">
+      <div class="fhead">
+        <div>
+          <span class="pill hot">Proyecto principal</span><span class="pill">2026</span><span class="pill">AECODE – CIP</span>
+          <h3>Software de análisis sísmico modal espectral y tiempo-historia (NTE E.030)</h3>
+          <div class="meta">Python · OpenSeesPy · PyQt5 · Qt Designer · NumPy · Pandas · Matplotlib · openpyxl</div>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-t="t1">01 · Modal espectral</button>
+        <button class="tab" data-t="t2">02 · Tiempo-historia</button>
+        <button class="tab" data-t="t3">03 · Procesamiento sísmico</button>
+        <button class="tab" data-t="t4">04 · Interfaz y reportes</button>
+      </div>
+
+      <div class="tpanel on" id="t1">
+        <div>
+          <h4>Análisis modal espectral bajo la E.030</h4>
+          <p>A partir de las masas, los periodos y las formas de modo del edificio, el programa arma el espectro de diseño y hace todo el análisis que pide la norma.</p>
+          <ul class="checks">
+            <li>Espectro de diseño con Z, U, C, S y R de la NTE E.030</li>
+            <li>Participación modal, fuerzas y cortantes por piso</li>
+            <li>Combinación modal y derivas de entrepiso</li>
+            <li>Verificación automática de la norma, incluida la cortante mínima en la base</li>
+            <li>Validado en edificios de 5 y 8 pisos</li>
+          </ul>
+        </div>
+        <div class="viz">
+          <div class="vt"><span>ESPECTRO DE DISEÑO · NTE E.030</span><span>Sa / g vs T (s)</span></div>
+          <canvas id="spec" height="270"></canvas>
+          <div class="ctrls">
+            <label>Zona<select id="sZ"><option value="4">Z4 · 0.45</option><option value="3">Z3 · 0.35</option><option value="2">Z2 · 0.25</option><option value="1">Z1 · 0.10</option></select></label>
+            <label>Suelo<select id="sS"><option value="0">S0</option><option value="1">S1</option><option value="2" selected>S2</option><option value="3">S3</option></select></label>
+            <label>Uso (U)<select id="sU"><option value="1">C · 1.0</option><option value="1.3">B · 1.3</option><option value="1.5">A · 1.5</option></select></label>
+            <label>R<select id="sR"><option>8</option><option selected>6</option><option>4</option><option>3</option></select></label>
+          </div>
+          <div class="readout">
+            <div><span>Tp / TL</span><b id="oT">0.6 / 2.0 s</b></div>
+            <div><span>Sa máx</span><b id="oMax">0.197 g</b></div>
+            <div><span>Sa(T1 = 0.556 s)</span><b id="oT1">0.197 g</b></div>
+          </div>
+          <p class="note">Gráfico interactivo: cambia los parámetros y el espectro se recalcula con las fórmulas de la norma.</p>
+        </div>
+      </div>
+
+      <div class="tpanel" id="t2">
+        <div>
+          <h4>Tiempo-historia lineal en OpenSeesPy</h4>
+          <p>Sometí el edificio a un sismo real: el registro de <strong style="color:var(--ink)">Pisco 2007</strong> de la estación ICA002, de la red de acelerógrafos REDACIS del CISMID.</p>
+          <ul class="checks">
+            <li>Integración paso a paso con el método de Newmark</li>
+            <li>El modelo reproduce los periodos del análisis modal (T1 = 0.556 s)</li>
+            <li>Desplazamientos, derivas y cortantes de cada piso en el tiempo</li>
+            <li>Animación del edificio durante el sismo</li>
+          </ul>
+        </div>
+        <div class="viz">
+          <div class="vt"><span class="live">SIMULACIÓN</span><span>Edificio de 5 pisos · modo 1</span></div>
+          <canvas id="bld" height="300"></canvas>
+          <p class="note">Animación ilustrativa con una señal sintética. En el software, el edificio se mueve con el registro real de Pisco 2007.</p>
+        </div>
+      </div>
+
+      <div class="tpanel" id="t3">
+        <div>
+          <h4>Procesamiento del registro sísmico</h4>
+          <p>Antes de analizar el edificio, el programa trata la señal del acelerógrafo y la estudia en tiempo y en frecuencia.</p>
+          <ul class="checks">
+            <li>Espectro de Fourier para ver el contenido de frecuencias</li>
+            <li>Espectros de respuesta comparados con el espectro de la E.030</li>
+            <li>Velocidad y desplazamiento del suelo por integración</li>
+            <li>Los espectros coinciden con los publicados por el CISMID para la misma estación</li>
+          </ul>
+        </div>
+        <div class="code"><span class="c"># Respuesta de un oscilador de 1 GDL · Newmark (aceleración promedio)</span>
+<span class="k">def</span> <span class="f">newmark_sdof</span>(ag, dt, T, xi=<span class="n">0.05</span>):
+    w = <span class="n">2</span>*np.pi/T
+    m, c, k = <span class="n">1.0</span>, <span class="n">2</span>*xi*w, w**<span class="n">2</span>
+    g, b = <span class="n">0.5</span>, <span class="n">0.25</span>
+    u = v = <span class="n">0.0</span>; a = -ag[<span class="n">0</span>]
+    kh = k + g/(b*dt)*c + m/(b*dt**<span class="n">2</span>)
+    umax = <span class="n">0.0</span>
+    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(ag)-<span class="n">1</span>):
+        dp = -m*(ag[i+<span class="n">1</span>]-ag[i]) + (m/(b*dt) + g/b*c)*v \
+             + (m/(<span class="n">2</span>*b) + dt*(g/(<span class="n">2</span>*b)-<span class="n">1</span>)*c)*a
+        du = dp/kh
+        dv = g/(b*dt)*du - g/b*v + dt*(<span class="n">1</span>-g/(<span class="n">2</span>*b))*a
+        da = du/(b*dt**<span class="n">2</span>) - v/(b*dt) - a/(<span class="n">2</span>*b)
+        u, v, a = u+du, v+dv, a+da
+        umax = <span class="f">max</span>(umax, <span class="f">abs</span>(u))
+    <span class="k">return</span> umax*w**<span class="n">2</span>   <span class="c"># Sa = ω² · Sd</span></div>
+      </div>
+
+      <div class="tpanel" id="t4">
+        <div>
+          <h4>Interfaz de escritorio en PyQt5</h4>
+          <p>Diseñé la interfaz en Qt Designer para que cualquier ingeniero pueda usar el programa sin tocar código.</p>
+          <ul class="checks">
+            <li>Carga y validación de datos desde Excel o CSV</li>
+            <li>Parámetros sísmicos de la norma en listas desplegables</li>
+            <li>Gráficos y animación del edificio durante el sismo</li>
+            <li>Reportes automáticos en Excel y PDF</li>
+          </ul>
+        </div>
+        <div class="gui">
+          <div class="bar"><i></i><i></i><i></i>Análisis Sísmico E.030 · PyQt5</div>
+          <div class="body">
+            <div class="side"><span>Datos</span><span>Parámetros</span><span class="on">Espectro</span><span>Modos</span><span>Derivas</span><span>Tiempo-historia</span><span>Reporte</span></div>
+            <div class="main"><canvas id="mini" height="230"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b>2</b><span>edificios de validación (5 y 8 pisos)</span></div>
+        <div class="kpi"><b>T1 = 0.556 s</b><span>periodo reproducido en OpenSeesPy</span></div>
+        <div class="kpi"><b>ICA002</b><span>Pisco 2007 · REDACIS-CISMID</span></div>
+        <div class="kpi"><b>Excel + PDF</b><span>reportes técnicos automáticos</span></div>
+      </div>
+    </article>
+
+    <div class="projs">
+      <article class="proj reveal d1">
+        <div class="art"><svg viewBox="0 0 400 170" id="artBld" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <span class="pill">ETABS</span><span class="pill">NTE E.030</span><span class="pill">NTE E.060</span><span class="pill">ACI 318</span>
+        <h3>Análisis sísmico y diseño estructural de un edificio multiuso de concreto armado</h3>
+        <p>Proyecto de Estructuras en Edificaciones · TEDI · 2026 · Certificado de Alto Rendimiento</p>
+        <ul>
+          <li>Edificio de 4 niveles con muros estructurales (zona 4, suelo S2, R = 6)</li>
+          <li>Análisis estático y modal espectral, con la cortante dinámica escalada al 90 %</li>
+          <li>Control de derivas e irregularidades según la E.030</li>
+          <li>Diseño de losas, vigas, columnas, placas (diagramas de interacción) y zapatas, hasta los planos</li>
+        </ul>
+      </article>
+      <article class="proj reveal d2">
+        <div class="art"><svg viewBox="0 0 400 170" id="artBeam" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <span class="pill">ACI 318-19</span><span class="pill">Eurocódigo 2</span><span class="pill">E.060</span><span class="pill">DIC</span>
+        <h3>Control de fisuración en concreto armado: revisión técnica</h3>
+        <p>Trabajo final de Concreto Armado I · UNI · 2026</p>
+        <ul>
+          <li>Comparación de los criterios del ACI 318-19, el Eurocódigo 2 y la E.060</li>
+          <li>Modelos de ancho de fisura de Gergely-Lutz y de Frosch</li>
+          <li>Análisis de ensayos en vigas medidos con correlación digital de imágenes (DIC)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAYECTORIA ================= -->
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="kicker reveal">Experiencia académica y liderazgo</div>
+    <h2 class="reveal d1">Trayectoria</h2>
+    <div class="tl">
+      <div class="tli reveal">
+        <div class="when">Abril 2026 – actualidad</div>
+        <h3>Student Ambassador</h3>
+        <div class="org">American Concrete Institute (ACI) · Capítulo Perú</div>
+        <p><b>Ciclo Internacional de Conferencias sobre Estructuras de Concreto:</b> me encargué de la difusión y la logística, y logré una convocatoria de <b>más de 150 participantes</b>. Completé además sus cuatro conferencias certificadas por ACI sobre evaluación, reparación, reforzamiento sísmico y durabilidad.</p>
+        <p><b>Comunidad estudiantil:</b> soy el nexo entre ACI Perú y los estudiantes de la FIC-UNI, y asistí a 3 ACI Technical Nights.</p>
+      </div>
+      <div class="tli reveal">
+        <div class="when">Setiembre – diciembre 2025</div>
+        <h3>Ayudante Tutor · Análisis Estructural I</h3>
+        <div class="org">Facultad de Ingeniería Civil · UNI</div>
+        <p>Seleccionado por rendimiento, dicté <b>18 horas certificadas</b> de talleres a 8 estudiantes en riesgo académico, con ejercicios propios y seguimiento individual.</p>
+      </div>
+      <div class="tli reveal">
+        <div class="when">2026</div>
+        <h3>GIT · Team PMI</h3>
+        <div class="org">Agrupación estudiantil · UNI</div>
+        <p>Integré el equipo de preparación para la certificación <b>CAPM</b>, con 8 sesiones guiadas por un mentor certificado.</p>
+      </div>
+      <div class="tli reveal">
+        <div class="when">2025</div>
+        <h3>GADEST · Asuntos Académicos</h3>
+        <div class="org">Agrupación estudiantil · UNI</div>
+        <p>Elaboré <b>6 solucionarios</b> de exámenes de Estática y Dinámica y apoyé las sesiones de repaso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECONOCIMIENTOS ================= -->
+<section id="reconocimientos">
+  <div class="wrap">
+    <div class="kicker reveal">Reconocimientos</div>
+    <h2 class="reveal d1">Premios 2026</h2>
+    <div class="awards">
+      <div class="award reveal d1" data-cert="c25">
+        <div class="medal">1</div>
+        <div class="im"><img src="assets/certs/c25_t.jpg" alt="Certificado primer puesto CONCEPMI 2026" loading="lazy"></div>
+        <div class="tx"><h3>Primer puesto · Amateur Challenge II</h3><p>VI CONCEPMI 2026, en representación de la UNI. En un equipo de 6, identifiqué riesgos y oportunidades de sostenibilidad y expuse la matriz de riesgos ante el jurado.</p></div>
+      </div>
+      <div class="award reveal d2" data-cert="c27">
+        <div class="medal silver">2</div>
+        <div class="im"><img src="assets/certs/c27_t.jpg" alt="Diploma segundo lugar PROYECTA UNI" loading="lazy"></div>
+        <div class="tx"><h3>Segundo lugar · Proyecta Mentorship Program I</h3><p>PROYECTA UNI, diciembre 2026. Sustenté VALVIA, un pavimento piloto permeable de adoquines de concreto con valvas trituradas de concha de abanico.</p></div>
+      </div>
+      <div class="award reveal d3" data-cert="c28">
+        <div class="medal star">★</div>
+        <div class="im"><img src="assets/certs/c28_t.jpg" alt="Certificado Honor al Mérito TEDI" loading="lazy"></div>
+        <div class="tx"><h3>Honor al Mérito y Alto Rendimiento</h3><p>TEDI 2026: Honor al Mérito en IA y Programación en Python (95/100) y Alto Rendimiento en Proyecto de Estructuras en Edificaciones.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMACIÓN ================= -->
+<section id="formacion">
+  <div class="wrap">
+    <div class="kicker reveal">Educación</div>
+    <h2 class="reveal d1">Formación</h2>
+    <div class="edu">
+      <div class="card reveal d1">
+        <h3>Ingeniería Civil</h3>
+        <div class="org">Universidad Nacional de Ingeniería · marzo 2023 – actualidad</div>
+        <p><b style="color:var(--ink)">Décimo Superior</b>: puesto 10 de 157 al cierre del ciclo 2026-1.</p>
+        <p><b style="color:var(--ink)">Beca Permanencia de Estudios 2024</b> · PRONABEC (MINEDU), por rendimiento académico.</p>
+        <p>En curso (2026-II): Ingeniería Sismorresistente y Prevención de Desastres, Diseño en Acero y Geología Aplicada.</p>
+        <div class="prog"><div class="bar"><i data-w="71.7"></i></div><div class="plb"><span>160 de 223 créditos</span><span>Egreso: dic. 2027</span></div></div>
+      </div>
+      <div class="card reveal d2">
+        <h3>Cursos con mejor desempeño</h3>
+        <div class="org">Notas sobre 20</div>
+        <div class="grade"><span>Resistencia de Materiales</span><b>18.2</b><div class="bar"><i data-w="91"></i></div></div>
+        <div class="grade"><span>Dinámica</span><b>16.7</b><div class="bar"><i data-w="83.5"></i></div></div>
+        <div class="grade"><span>Concreto Armado I</span><b>16.7</b><div class="bar"><i data-w="83.5"></i></div></div>
+        <div class="grade"><span>Tecnología del Concreto I</span><b>16.6</b><div class="bar"><i data-w="83"></i></div></div>
+        <div class="grade"><span>Métodos Numéricos</span><b>16.6</b><div class="bar"><i data-w="83"></i></div></div>
+        <div class="grade"><span>Programación Digital Aplicada</span><b>16.0</b><div class="bar"><i data-w="80"></i></div></div>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="card skill reveal d1">
+        <h3><i>⌁</i>Análisis y diseño estructural</h3>
+        <div class="chips"><span class="chip">ETABS</span><span class="chip">OpenSeesPy</span><span class="chip">Análisis estático</span><span class="chip">Modal espectral</span><span class="chip">Tiempo-historia</span><span class="chip">Registros sísmicos</span><span class="chip">E.030</span><span class="chip">E.060 · ACI 318</span><span class="chip">E.070</span></div>
+      </div>
+      <div class="card skill reveal d2">
+        <h3><i>{}</i>Programación e IA</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">SciPy</span><span class="chip">Matplotlib</span><span class="chip">Plotly</span><span class="chip">PyQt5</span><span class="chip">Streamlit</span><span class="chip">APIs ETABS y Revit</span><span class="chip">scikit-learn</span><span class="chip">Keras · PyTorch</span><span class="chip">OpenCV · YOLO</span><span class="chip">Git · GitHub</span></div>
+      </div>
+      <div class="card skill reveal d3">
+        <h3><i>▦</i>Modelado y gestión</h3>
+        <div class="chips"><span class="chip">AutoCAD</span><span class="chip">Civil 3D</span><span class="chip">Revit</span><span class="chip">BIM – VDC</span><span class="chip">ArcGIS</span><span class="chip">Excel</span><span class="chip">MS Project</span><span class="chip">Primavera P6</span><span class="chip">Power BI</span><span class="chip">Inglés intermedio (UNI, 16)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICADOS ================= -->
+<section id="certificados">
+  <div class="wrap">
+    <div class="kicker reveal">Certificados</div>
+    <h2 class="reveal d1">Formación certificada</h2>
+    <p class="sub reveal d2">Haz clic en cualquier certificado para verlo en grande. Puedes filtrarlos por área.</p>
+    <div class="filters reveal" id="filters"></div>
+    <div class="certs" id="certs"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<div class="wrap">
+  <div class="contact reveal" id="contacto">
+    <div class="kicker" style="justify-content:center">Contacto</div>
+    <h2>¿Conversamos?</h2>
+    <p class="sub">Siempre estoy buscando aprender más de estructuras y sismos, ya sea en un laboratorio, en una oficina de diseño o en un equipo de investigación. Si algo de lo que viste te interesa, escríbeme y te cuento con gusto.</p>
+    <div class="btns">
+      <a class="btn pri" href="mailto:juan.castro.c@uni.pe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>juan.castro.c@uni.pe</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/juan-erick-castro-cornejo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Juan Erick Castro Cornejo · Lima, Perú</p>
+    <p class="mono">Hecho a mano con HTML, CSS y JavaScript · Ingeniería Civil UNI</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" id="lbx" aria-label="Cerrar">✕</button>
+  <button class="pv" id="lbp" aria-label="Anterior">‹</button>
+  <button class="nx" id="lbn" aria-label="Siguiente">›</button>
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- certificates data ---------- */
+const CATS = {sis:'Sísmica y estructuras', py:'Programación e IA', aci:'ACI', rec:'Reconocimientos', bim:'BIM y SIG', ges:'Gestión y construcción', aca:'Académico'};
+const CERTS = [
+ ['c25','Primer puesto – Amateur Challenge II (Matriz de Riesgos), VI CONCEPMI 2026','PMI Lima Student Club','2026','',['rec','ges']],
+ ['c27','Segundo lugar – Exposición final del Proyecta Mentorship Program I (PIMP 26-2)','PROYECTA UNI','2026','',['rec','ges']],
+ ['c28','Honor al Mérito – Ingeniería Civil 4.0: IA y Programación en Python','TEDI','2026','21 h',['rec','py']],
+ ['c12','Alto Rendimiento – Formulación y Planteamiento del Proyecto de Estructuras en Edificaciones','TEDI','2026','20 h',['rec','sis']],
+ ['c10','Especialización en Automatización con Python + Inteligencia Artificial','AECODE · CIP CD Apurímac','2026','100 h',['py']],
+ ['c14','Diplomado en Python + Dynamo para Automatizar Estructuras en Revit','Cersa · CIP','2026','320 h',['py','bim']],
+ ['c31','Diseño Sísmico de Edificaciones de Concreto Armado','Aprende Perú · CIP','2025','240 h',['sis']],
+ ['c33','Diseño Sísmico en Edificaciones de Albañilería Confinada','Aprende Perú · CIP','2025','240 h',['sis']],
+ ['c35','Diseño Sísmico en Edificaciones de Muros Estructurales','Aprende Perú · CIP','2025','240 h',['sis']],
+ ['c16','ACI Student Ambassador – Programa de estudiantes embajadores','ACI Perú','2026','',['aci']],
+ ['c17','From Assessment to Repair: Tools and Standards for Existing Concrete Structures','American Concrete Institute · Peru Chapter','2026','2 PDH',['aci','sis']],
+ ['c18','Concrete Durability: From Corrosion Monitoring to Performance-Based Design','American Concrete Institute · Peru Chapter','2026','2 PDH',['aci','sis']],
+ ['c19','Protecting Concrete Structures: Seismic Strengthening and Hidden Reinforcing Steel Corrosion','American Concrete Institute · Peru Chapter','2026','2 PDH',['aci','sis']],
+ ['c20','Repair and Rehabilitation of Existing Structures: Strategies, Interventions, and Case Studies','American Concrete Institute · Peru Chapter','2026','2 PDH',['aci','sis']],
+ ['c21','ACI Technical Nights – Edición I (E.030 2026 y simulación no lineal)','ACI Perú','2026','2 h',['aci']],
+ ['c22','ACI Technical Nights – Edición II (Pavimentos de concreto)','ACI Perú','2026','2 h',['aci']],
+ ['c23','ACI Technical Nights – Edición III (Fibras en concreto armado)','ACI Perú','2026','1 h',['aci']],
+ ['c47','Especialista en Infraestructuras Civil 3D','ITCAD · Autodesk ATC','2025','80 h',['bim']],
+ ['c48','Autodesk Certificate of Completion – Especialista Infraestructura Civil 3D','ITCAD · Autodesk ATC','2025','80 h',['bim']],
+ ['c52','Especialista Modelador BIM','ITCAD · Autodesk ATC','2025','150 h',['bim']],
+ ['c53','Especialista Modelador BIM','GESCONVIAL','2026','100 h',['bim']],
+ ['c57','Autodesk Certificate of Completion – Especialista Modelador BIM (Revit)','GESCONVIAL · Autodesk ATC','2026','100 h',['bim']],
+ ['c63','Implementación y Estrategia BIM – VDC','Cersa · CIP','2026','150 h',['bim','ges']],
+ ['c65','ArcGIS Básico – Intermedio','Cersa · CIP','2026','180 h',['bim']],
+ ['c67','Gestión de Proyectos con Primavera P6','Cersa · CIP','2026','120 h',['ges']],
+ ['c69','Programación y Control de Obras','Aprende Perú · CIP','2025','240 h',['ges']],
+ ['c71','Elaboración de Costos y Presupuestos de Obra','Aprende Perú · CIP','2025','240 h',['ges']],
+ ['c73','Seguridad, Salud Ocupacional y Medio Ambiente (SSOMA)','CIAR · CIP CD Pasco','2026','250 h',['ges']],
+ ['c37','Detalles y Procesos Constructivos','TEDI','2026','43 h',['ges']],
+ ['c41','Lectura de Planos en Edificaciones','TEDI','2026','32 h',['ges']],
+ ['c26','Asistente – VI Congreso Nacional de Comunidades Estudiantiles del PMI','PMI Lima Student Club','2026','',['ges']],
+ ['c4','Constancia de orden de mérito – Décimo Superior (puesto 10 de 157)','UNI · Facultad de Ingeniería Civil','2026','',['aca']],
+ ['c9','Suficiencia del idioma inglés – nivel intermedio (nota 16)','UNI · DIRSODES','2026','',['aca']],
+ ['c24','Constancia de tutoría – Talleres de reforzamiento en Análisis Estructural I','UNI · Facultad de Ingeniería Civil','2026','18 h',['aca']],
+ ['c30','Taller de Oratoria','Centro Cultural UNI','2025','32 h',['aca']]
+];
+const TALL = new Set(['c4','c9','c24','c30','c16']);
+const grid = $('#certs'), fil = $('#filters');
+CERTS.forEach((c,i)=>{
+  const [id,t,is,y,h,cats]=c;
+  const el=document.createElement('div');
+  el.className='cert'; el.dataset.cats=cats.join(' '); el.dataset.i=i;
+  el.innerHTML=`<div class="im${TALL.has(id)?' tall':''}"><img src="assets/certs/${id}_t.jpg" alt="${t}" loading="lazy"></div>
+  <div class="tx"><h4>${t}</h4><div class="is">${is} · ${y}</div><div class="tg">${h?`<span>${h}</span>`:''}${cats.map(k=>`<span>${CATS[k]}</span>`).join('')}</div></div>`;
+  el.addEventListener('click',()=>openLB(i));
+  grid.appendChild(el);
+});
+const counts={all:CERTS.length}; CERTS.forEach(c=>c[5].forEach(k=>counts[k]=(counts[k]||0)+1));
+[['all','Todos'],...Object.entries(CATS)].forEach(([k,l],i)=>{
+  const b=document.createElement('button'); b.className='fbtn'+(i?'':' on'); b.innerHTML=`${l}<small>${counts[k]||0}</small>`;
+  b.onclick=()=>{$$('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    $$('.cert').forEach(e=>e.classList.toggle('hide',k!=='all'&&!e.dataset.cats.split(' ').includes(k)));};
+  fil.appendChild(b);
+});
+/* lightbox */
+let cur=0; const lb=$('#lb');
+function visible(){return $$('.cert:not(.hide)').map(e=>+e.dataset.i)}
+function show(i){cur=i;const c=CERTS[i];$('#lbimg').src=`assets/certs/${c[0]}.jpg`;$('#lbimg').alt=c[1];$('#lbcap').innerHTML=`<b>${c[1]}</b>${c[2]} · ${c[3]}${c[4]?' · '+c[4]:''}`}
+function openLB(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('open');document.body.style.overflow=''}
+function step(d){const v=visible();let p=v.indexOf(cur);if(p<0)p=0;show(v[(p+d+v.length)%v.length])}
+$('#lbx').onclick=closeLB;$('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$$('.award').forEach(a=>a.addEventListener('click',()=>openLB(CERTS.findIndex(c=>c[0]===a.dataset.cert))));
+
+/* ---------- nav ---------- */
+const nav=$('#nav'),totop=$('#totop');
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>30);totop.classList.toggle('show',scrollY>900)},{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('#burger').onclick=()=>$('#navlinks').classList.toggle('open');
+$$('#navlinks a').forEach(a=>a.onclick=()=>$('#navlinks').classList.remove('open'));
+const secs=$$('section[id],#contacto');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#navlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>so.observe(s));
+
+/* ---------- reveal + counters + bars ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+  t.querySelectorAll('[data-count]').forEach(countUp);t.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(t)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){const to=+el.dataset.count,d=1600,t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('es-PE');if(p<1)requestAnimationFrame(f)})(t0)}
+
+/* ---------- typed roles ---------- */
+const roles=['Dinámica estructural','Ingeniería sismorresistente','Python + OpenSeesPy','Concreto armado','Análisis tiempo-historia'];
+let ri=0,ci=0,del=false;const ty=$('#typed');
+(function tick(){const w=roles[ri];ty.innerHTML='<b>'+w.slice(0,ci)+'</b>';
+  if(!del&&ci<w.length){ci++;setTimeout(tick,65)}else if(!del){del=true;setTimeout(tick,1700)}
+  else if(ci>0){ci--;setTimeout(tick,32)}else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,250)}})();
+
+/* ---------- canvas helpers ---------- */
+function fit(cv){const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight||+cv.getAttribute('height');cv.width=w*r;cv.height=h*r;const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);return {x,w,h}}
+function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+/* synthetic ground motion (decorative) */
+function quake(n,seed){const r=rnd(seed),a=new Float32Array(n);let p1=r()*6,p2=r()*6,p3=r()*6;
+  for(let i=0;i<n;i++){const t=i/n,env=Math.pow(t/0.22,2)*Math.exp(2*(1-t/0.22))*(t<0.22?1:1)*Math.exp(-Math.max(0,t-0.22)*3.2);
+    a[i]=env*(Math.sin(i*0.31+p1)*.5+Math.sin(i*0.73+p2)*.35+Math.sin(i*1.37+p3)*.25+(r()-.5)*.55)}return a}
+
+/* ---------- hero seismograph ---------- */
+(function(){const cv=$('#seis');let C,lines=[],t=0;
+  function init(){C=fit(cv);lines=[];const n=Math.max(5,Math.round(C.h/120));
+    for(let k=0;k<n;k++)lines.push({y:(k+.5)*C.h/n,data:quake(2400,17+k*31),off:Math.random()*2400,amp:14+Math.random()*26,hue:k%3})}
+  function draw(){const {x,w,h}=C;x.clearRect(0,0,w,h);
+    lines.forEach((L,k)=>{const col=L.hue===0?'255,181,71':L.hue===1?'79,216,255':'148,170,220';
+      const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.75,`rgba(${col},.22)`);g.addColorStop(.97,`rgba(${col},.55)`);g.addColorStop(1,`rgba(${col},0)`);
+      x.strokeStyle=g;x.lineWidth=1.3;x.beginPath();
+      for(let px=0;px<=w;px+=2){const idx=Math.floor((px/2+L.off+t*(1+k*.15)))%2400;const v=L.data[idx]*L.amp;px?x.lineTo(px,L.y+v):x.moveTo(px,L.y+v)}x.stroke();
+      const hx=w*.97,idx=Math.floor((hx/2+L.off+t*(1+k*.15)))%2400;x.fillStyle=`rgba(${col},.9)`;x.beginPath();x.arc(hx,L.y+L.data[idx]*L.amp,2.6,0,7);x.fill()});
+    t+=reduce?0:1.4;requestAnimationFrame(draw)}
+  init();addEventListener('resize',init);draw()})();
+
+/* ---------- E.030 spectrum ---------- */
+const ZV={4:.45,3:.35,2:.25,1:.10};
+const SV={4:[.8,1,1.05,1.1],3:[.8,1,1.15,1.2],2:[.8,1,1.2,1.4],1:[.8,1,1.6,2.0]};
+const TP=[.3,.4,.6,1.0],TL=[3.0,2.5,2.0,1.6];
+function Cf(T,tp,tl){return T<tp?2.5:T<tl?2.5*tp/T:2.5*tp*tl/(T*T)}
+let specAnim=0,specT0=0;
+function drawSpec(cvId,opts={}){const cv=$(cvId);if(!cv||!cv.clientWidth)return;const {x,w,h}=fit(cv);
+  const z=+($('#sZ')?.value||4),s=+($('#sS')?.value||2),U=+($('#sU')?.value||1),R=+($('#sR')?.value||6);
+  const Z=ZV[z],S=SV[z][s],tp=TP[s],tl=TL[s],k=Z*U*S/R;
+  const pad={l:44,r:12,t:12,b:30},W=w-pad.l-pad.r,H=h-pad.t-pad.b,Tmax=4,ymax=Math.max(.15,Math.ceil(k*2.5*1.15*20)/20);
+  const X=T=>pad.l+T/Tmax*W,Y=v=>pad.t+H-v/ymax*H;
+  x.font='10.5px JetBrains Mono, monospace';x.fillStyle='#7584a6';x.strokeStyle='rgba(148,170,220,.12)';x.lineWidth=1;
+  for(let i=0;i<=4;i++){const T=i;x.beginPath();x.moveTo(X(T),pad.t);x.lineTo(X(T),pad.t+H);x.stroke();x.fillText(T.toFixed(0),X(T)-3,h-10)}
+  const ys=5;for(let i=0;i<=ys;i++){const v=ymax*i/ys;x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(pad.l+W,Y(v));x.stroke();x.fillText(v.toFixed(2),4,Y(v)+3)}
+  const prog=opts.prog??1;
+  /* fill */
+  const g=x.createLinearGradient(0,pad.t,0,pad.t+H);g.addColorStop(0,'rgba(255,181,71,.35)');g.addColorStop(1,'rgba(255,181,71,0)');
+  x.beginPath();x.moveTo(X(0),Y(0));const N=400;for(let i=0;i<=N*prog;i++){const T=i/N*Tmax;x.lineTo(X(T),Y(k*Cf(T,tp,tl)))}x.lineTo(X(Tmax*prog),Y(0));x.closePath();x.fillStyle=g;x.fill();
+  x.beginPath();for(let i=0;i<=N*prog;i++){const T=i/N*Tmax;const yy=Y(k*Cf(T,tp,tl));i?x.lineTo(X(T),yy):x.moveTo(X(T),yy)}x.strokeStyle='#ffb547';x.lineWidth=2.4;x.stroke();
+  /* Tp TL markers */
+  x.setLineDash([4,4]);x.strokeStyle='rgba(79,216,255,.55)';x.lineWidth=1;[tp,tl].forEach((T,i)=>{x.beginPath();x.moveTo(X(T),pad.t);x.lineTo(X(T),pad.t+H);x.stroke();x.fillStyle='#4fd8ff';x.fillText(i?'TL':'Tp',X(T)+4,pad.t+12)});x.setLineDash([]);
+  /* T1 */
+  if(prog>.2){const T1=.556,v=k*Cf(T1,tp,tl);x.fillStyle='#5be3a3';x.beginPath();x.arc(X(T1),Y(v),5,0,7);x.fill();x.strokeStyle='rgba(91,227,163,.35)';x.lineWidth=6;x.beginPath();x.arc(X(T1),Y(v),9,0,7);x.stroke();x.fillStyle='#5be3a3';x.fillText('T1',X(T1)+10,Y(v)-8)}
+  if(!opts.mini){$('#oT').textContent=`${tp} / ${tl} s`;$('#oMax').textContent=(k*2.5).toFixed(3)+' g';$('#oT1').textContent=(k*Cf(.556,tp,tl)).toFixed(3)+' g'}
+}
+function animSpec(){const t0=performance.now();(function f(t){const p=reduce?1:Math.min((t-t0)/1300,1);drawSpec('#spec',{prog:1-Math.pow(1-p,3)});if(p<1)requestAnimationFrame(f)})(t0)}
+['#sZ','#sS','#sU','#sR'].forEach(s=>$(s).addEventListener('change',animSpec));
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){animSpec();o.disconnect()}}),{threshold:.3}).observe($('#spec'));
+addEventListener('resize',()=>{drawSpec('#spec');drawSpec('#mini',{mini:true})});
+
+/* ---------- building animation ---------- */
+(function(){const cv=$('#bld');let C,t=0,running=false;const ag=quake(1800,99),n=5;
+  const phi=[.2,.43,.66,.86,1];
+  function draw(){if(!running)return;if(!C||C.w!==cv.clientWidth)C=fit(cv);const {x,w,h}=C;x.clearRect(0,0,w,h);
+    const i=Math.floor(t)%ag.length,base=h-70,storyH=(base-20)/n,bw=Math.min(170,w*.38),cx=w*.5;
+    /* response: lagged filtered signal */
+    let resp=0;for(let j=0;j<40;j++){resp+=ag[(i-j+ag.length)%ag.length]*Math.exp(-j/14)*Math.sin(j*.38+.6)}resp*=.9;
+    const gx=ag[i]*10;
+    /* ground */
+    x.fillStyle='rgba(148,170,220,.08)';x.fillRect(0,base,w,6);
+    x.strokeStyle='rgba(148,170,220,.25)';for(let k=0;k<w;k+=14){x.beginPath();x.moveTo(k+gx,base+6);x.lineTo(k-8+gx,base+14);x.stroke()}
+    /* floors */
+    const pts=[[cx-bw/2+gx,base,cx+bw/2+gx,base]];
+    for(let f=1;f<=n;f++){const d=gx+resp*42*phi[f-1];const y=base-f*storyH;pts.push([cx-bw/2+d,y,cx+bw/2+d,y])}
+    for(let f=1;f<=n;f++){const [a1,y1,b1]=pts[f-1],[a2,y2,b2]=pts[f];
+      const drift=Math.abs((a2-a1))/storyH;const hot=Math.min(1,drift*9);
+      const col=`rgba(${Math.round(79+176*hot)},${Math.round(216-120*hot)},${Math.round(255-170*hot)},.95)`;
+      x.strokeStyle=col;x.lineWidth=4;x.lineCap='round';
+      [[a1,a2],[(a1+b1)/2,(a2+b2)/2],[b1,b2]].forEach(([p,q])=>{x.beginPath();x.moveTo(p,y1);x.quadraticCurveTo((p+q)/2+(q-p)*.15,(y1+y2)/2,q,y2);x.stroke()});
+      x.strokeStyle='#e8eefc';x.lineWidth=5;x.beginPath();x.moveTo(a2-6,y2);x.lineTo(b2+6,y2);x.stroke();
+      x.fillStyle='rgba(255,181,71,.9)';x.beginPath();x.arc(b2+16,y2,3,0,7);x.fill()}
+    /* deformed shape trace */
+    x.strokeStyle='rgba(255,181,71,.6)';x.setLineDash([3,4]);x.lineWidth=1.2;x.beginPath();pts.forEach((p,k)=>{k?x.lineTo(p[2]+16,p[1]):x.moveTo(p[2]+16,p[1])});x.stroke();x.setLineDash([]);
+    /* accelerogram strip */
+    const sy=h-26;x.strokeStyle='rgba(255,93,108,.85)';x.lineWidth=1.2;x.beginPath();const span=600;
+    for(let px=0;px<w;px+=1.5){const j=i-span+Math.floor(px/w*span);const v=j>=0?ag[j%ag.length]*16:0;px?x.lineTo(px,sy+v):x.moveTo(px,sy+v)}x.stroke();
+    x.fillStyle='#7584a6';x.font='10.5px JetBrains Mono, monospace';x.fillText('üg(t)',6,sy-18);
+    x.fillText('t = '+(i*0.01).toFixed(2)+' s',w-92,16);
+    const roof=pts[n][2]-pts[0][2];x.fillStyle='#ffb547';x.fillText('Δtecho '+(roof>=0?'+':'')+(roof/4).toFixed(1)+' cm',w-130,32);
+    t+=reduce?0:1.5;requestAnimationFrame(draw)}
+  new IntersectionObserver(es=>es.forEach(e=>{const was=running;running=e.isIntersecting&&cv.offsetParent!==null;if(running&&!was)draw()})).observe(cv);
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{const was=running;running=cv.offsetParent!==null;C=null;if(running&&!was)draw()},30)}));
+})();
+
+/* ---------- tabs ---------- */
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  $$('.tpanel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+  if(b.dataset.t==='t1')animSpec();if(b.dataset.t==='t4')setTimeout(()=>drawSpec('#mini',{mini:true}),20)});
+
+/* ---------- project art ---------- */
+(function(){const s=$('#artBld');let h='';const ox=60;
+  h+=`<defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(148,170,220,.08)"/></pattern></defs><rect width="400" height="170" fill="url(#gp)"/>`;
+  for(let f=0;f<4;f++){const y=150-f*32;h+=`<rect x="${ox}" y="${y-32}" width="150" height="32" fill="none" stroke="rgba(79,216,255,.5)"/>`;
+    [0,50,100,150].forEach(c=>h+=`<line x1="${ox+c}" y1="${y}" x2="${ox+c}" y2="${y-32}" stroke="#4fd8ff" stroke-width="3"/>`);
+    h+=`<rect x="${ox+60}" y="${y-32}" width="30" height="32" fill="rgba(255,181,71,.25)" stroke="#ffb547"/>`}
+  h+=`<line x1="40" y1="150" x2="230" y2="150" stroke="#e8eefc" stroke-width="2"/>`;
+  /* interaction diagram */
+  let p='';for(let i=0;i<=60;i++){const a=i/60*Math.PI;const M=Math.sin(a)*(1-0.25*Math.cos(a))*70,P=Math.cos(a)*60;p+=(i?'L':'M')+(290+M)+' '+(85-P)}
+  h+=`<line x1="290" y1="20" x2="290" y2="150" stroke="rgba(148,170,220,.35)"/><line x1="285" y1="85" x2="380" y2="85" stroke="rgba(148,170,220,.35)"/>`;
+  h+=`<path d="${p}" fill="rgba(255,181,71,.12)" stroke="#ffb547" stroke-width="2.2" class="drawp"/>`;
+  h+=`<text x="300" y="30" fill="#7584a6" font-family="JetBrains Mono" font-size="10">P–M</text>`;
+  s.innerHTML=h;
+  const b=$('#artBeam');let q=`<rect width="400" height="170" fill="url(#gp)"/>`;
+  q+=`<rect x="30" y="60" width="340" height="50" fill="rgba(148,170,220,.08)" stroke="rgba(148,170,220,.5)"/>`;
+  q+=`<line x1="34" y1="102" x2="366" y2="102" stroke="#4fd8ff" stroke-width="3"/>`;
+  const r=rnd(7);for(let i=0;i<14;i++){const xx=60+i*22+r()*8,len=14+r()*22*Math.sin(Math.PI*(i+1)/15);let d=`M${xx} 110`;let yy=110;for(let k=0;k<5;k++){yy-=len/5;d+=` L${xx+(r()-.5)*5} ${yy}`}
+    q+=`<path d="${d}" stroke="#ff5d6c" stroke-width="1.4" fill="none" opacity="${.5+.5*Math.sin(Math.PI*(i+1)/15)}"/>`}
+  q+=`<polygon points="200,58 192,40 208,40" fill="#ffb547"/><line x1="200" y1="20" x2="200" y2="40" stroke="#ffb547" stroke-width="2"/>`;
+  q+=`<polygon points="45,110 35,128 55,128" fill="none" stroke="#e8eefc"/><circle cx="355" cy="118" r="7" fill="none" stroke="#e8eefc"/>`;
+  for(let i=0;i<34;i++)for(let j=0;j<5;j++)q+=`<circle cx="${36+i*10}" cy="${64+j*10}" r=".9" fill="rgba(79,216,255,.4)"/>`;
+  q+=`<text x="36" y="150" fill="#7584a6" font-family="JetBrains Mono" font-size="10">DIC · ancho de fisura w</text>`;
+  b.innerHTML=q;
+})();
+</script>
+</body>
+</html>
