@@ -147,8 +147,8 @@ h2{font-family:var(--head);font-size:clamp(30px,4.2vw,48px);line-height:1.08;let
 .tpanel h4{font-family:var(--head);font-size:21px;margin-bottom:10px}
 .tpanel p{color:var(--ink2);margin-bottom:14px}
 .checks{list-style:none;display:grid;gap:9px;margin-top:6px}
-.checks li{display:flex;gap:10px;color:var(--ink2);font-size:15px}
-.checks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:5px;background:rgba(91,227,163,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235be3a3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks li{display:block;position:relative;padding-left:28px;color:var(--ink2);font-size:15px}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:5px;background:rgba(91,227,163,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235be3a3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
 .viz{background:#060a14;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
 .viz .vt{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-bottom:10px;gap:10px;flex-wrap:wrap}
 .viz .vt .live{color:var(--red);display:flex;align-items:center;gap:6px}
@@ -283,6 +283,58 @@ footer .mono{font-size:12px}
 .totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;cursor:pointer}
 .totop.show{opacity:1;pointer-events:auto}
 .totop:hover{background:var(--amber);color:#111}
+
+/* ---- real-content components ---- */
+.hl{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--amber)}
+.span2{grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center}
+.shot{margin:0;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;transition:transform .35s,box-shadow .35s;position:relative}
+.shot:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(79,216,255,.45)}
+.shot img{width:100%;display:block}
+.shot figcaption,.gal figcaption{font-size:12.5px;color:var(--ink2);background:var(--bg2);padding:9px 12px;border-top:1px solid var(--line)}
+.shot.gif{background:#fff}
+.restable{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.restable.one{grid-template-columns:1fr}
+.restable table{width:100%;border-collapse:collapse;font-size:14px;background:rgba(7,11,22,.5);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.restable th{background:rgba(255,181,71,.12);color:var(--amber);text-align:left;font-weight:600;padding:9px 12px;font-size:13px}
+.restable td{padding:8px 12px;border-top:1px solid var(--line);color:var(--ink2)}
+.restable td:not(:first-child),.restable th:not(:first-child){text-align:right;font-family:var(--mono);color:var(--ink)}
+.mutedc{color:var(--ink3)!important;font-size:13.5px;text-align:left!important;font-family:var(--body)!important}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin:6px 0 16px}
+.seg button{background:none;border:0;color:var(--ink2);padding:9px 16px;font-size:14px;cursor:pointer;font-family:var(--body)}
+.seg button.on{background:var(--amber);color:#1a1206;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
+.gal.big{grid-template-columns:1fr 1fr;margin-top:18px}
+.gal.pad{padding:0 36px 34px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;transition:transform .3s,border-color .3s;display:flex;flex-direction:column}
+.gal figure:hover{transform:translateY(-4px);border-color:rgba(255,181,71,.55)}
+.gal figure img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;display:block}
+.gal.big figure img{aspect-ratio:1.414}
+.gal figcaption{margin-top:auto}
+.pbody{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;padding:26px 36px 24px;align-items:center}
+.pbody p{color:var(--ink2);margin-bottom:12px}
+.feature.small{margin-top:30px}
+.codebox{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#060a14;margin-top:10px;height:540px}
+.files{border-right:1px solid var(--line);overflow:auto;padding:8px}
+.files .grp{font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.12em;padding:10px 8px 4px}
+.files button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink2);padding:7px 9px;border-radius:7px;cursor:pointer;font-family:var(--mono);font-size:12.5px}
+.files button small{display:block;font-family:var(--body);font-size:11px;color:var(--ink3);margin-top:1px;white-space:normal;line-height:1.35}
+.files button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.files button.on{background:rgba(255,181,71,.13);color:var(--amber)}
+.viewer{display:flex;flex-direction:column;min-width:0}
+.vhead{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink2);background:#0a1122}
+.vhead a{color:var(--cyan)}
+.codeview{flex:1;overflow:auto;margin:0;padding:14px 0;font-family:var(--mono);font-size:12.3px;line-height:1.65;color:#c9d4ee;tab-size:4}
+.codeview .ln{display:inline-block;width:46px;padding-right:12px;text-align:right;color:#3d4a68;user-select:none}
+.codeview .k{color:#ff8fb1}.codeview .s{color:#7ee2a8}.codeview .c{color:#5f6f93;font-style:italic}.codeview .d{color:var(--cyan)}.codeview .n{color:var(--amber)}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.doc{display:flex;gap:12px;align-items:center;border:1px solid var(--line2);border-radius:12px;padding:14px;background:rgba(255,255,255,.03);transition:.2s}
+.doc:hover{border-color:var(--amber);transform:translateY(-3px)}
+.doc b{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,93,108,.15);color:var(--red);font-family:var(--mono);font-size:12px}
+.doc span{font-size:14px;color:var(--ink2)}
+.heronote{position:absolute;right:22px;bottom:22px;z-index:1;font-family:var(--mono);font-size:11px;color:var(--ink3);text-align:right}
+@media(max-width:900px){.two,.pbody,.restable,.gal.big,.docs{grid-template-columns:1fr}.pbody{padding:22px}.gal.pad{padding:0 22px 24px}.codebox{grid-template-columns:1fr;height:auto}.files{max-height:200px;border-right:0;border-bottom:1px solid var(--line)}.codeview{max-height:460px}.heronote{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -332,6 +384,7 @@ footer .mono{font-size:12px}
     </div>
   </div>
   <div class="scrollhint"><i></i>SCROLL</div>
+  <div class="heronote">Fondo: registro real del sismo de Pisco 2007<br>estación ICA002 · Red Acelerográfica CISMID-UNI</div>
 </header>
 
 <div class="wrap">
@@ -368,156 +421,208 @@ footer .mono{font-size:12px}
 <!-- ================= PROYECTOS ================= -->
 <section id="proyectos">
   <div class="wrap">
-    <div class="kicker reveal">Proyectos de ingeniería</div>
-    <h2 class="reveal d1">Del espectro de la norma<br>al edificio en movimiento.</h2>
-    <p class="sub reveal d2">Proyectos de análisis sísmico y diseño estructural, desde un software propio en Python hasta un edificio de concreto armado diseñado en ETABS.</p>
+    <div class="kicker reveal">Proyectos de análisis sísmico</div>
+    <h2 class="reveal d1">Lo que he construido<br>con código y con la norma.</h2>
+    <p class="sub reveal d2">Todas las capturas, gráficos, animaciones y reportes de esta sección salieron de mis propios programas y cuadernos. El código está abierto para que lo revises.</p>
 
+    <!-- ===== PROYECTO 1: SOFTWARE ===== -->
     <article class="feature reveal">
       <div class="fhead">
         <div>
-          <span class="pill hot">Proyecto principal</span><span class="pill">2026</span><span class="pill">AECODE – CIP</span>
-          <h3>Software de análisis sísmico modal espectral y tiempo-historia (NTE E.030)</h3>
-          <div class="meta">Python · OpenSeesPy · PyQt5 · Qt Designer · NumPy · Pandas · Matplotlib · openpyxl</div>
+          <span class="pill hot">Proyecto principal</span><span class="pill">Dic. 2026</span><span class="pill">Python + IA · AECODE – CIP</span>
+          <h3>Software de análisis sísmico modal espectral y tiempo-historia (NTE E.030-2026)</h3>
+          <div class="meta">Python 3.12 · PyQt5 · Qt Designer · OpenSeesPy · NumPy · pandas · Matplotlib · openpyxl</div>
         </div>
       </div>
       <div class="tabs" role="tablist">
-        <button class="tab on" data-t="t1">01 · Modal espectral</button>
-        <button class="tab" data-t="t2">02 · Tiempo-historia</button>
-        <button class="tab" data-t="t3">03 · Procesamiento sísmico</button>
-        <button class="tab" data-t="t4">04 · Interfaz y reportes</button>
+        <button class="tab on" data-t="t1">01 · Interfaz</button>
+        <button class="tab" data-t="t2">02 · Modal espectral</button>
+        <button class="tab" data-t="t3">03 · Tiempo-historia Pisco 2007</button>
+        <button class="tab" data-t="t4">04 · Código fuente</button>
+        <button class="tab" data-t="t5">05 · Reportes e infografías</button>
       </div>
 
       <div class="tpanel on" id="t1">
         <div>
-          <h4>Análisis modal espectral bajo la E.030</h4>
-          <p>A partir de las masas, los periodos y las formas de modo del edificio, el programa arma el espectro de diseño y hace todo el análisis que pide la norma.</p>
+          <h4>Un programa de escritorio hecho en Qt Designer</h4>
+          <p>Ingresas los datos a mano o desde un Excel/CSV, eliges la zona, la categoría, el suelo y el sistema estructural, y con <b class="hl">Calcular (F5)</b> el programa hace todo el análisis modal espectral.</p>
           <ul class="checks">
-            <li>Espectro de diseño con Z, U, C, S y R de la NTE E.030</li>
-            <li>Participación modal, fuerzas y cortantes por piso</li>
-            <li>Combinación modal y derivas de entrepiso</li>
-            <li>Verificación automática de la norma, incluida la cortante mínima en la base</li>
-            <li>Validado en edificios de 5 y 8 pisos</li>
+            <li>Listas desplegables con los valores de la NTE E.030-2026 (Z, U, S, Tp, TL, R0)</li>
+            <li>Tabla editable con las formas de modo, las masas y los periodos</li>
+            <li>Gráficos con formato de Excel y animación de los modos</li>
+            <li>Exporta a Excel, PDF, PNG y GIF</li>
           </ul>
         </div>
-        <div class="viz">
-          <div class="vt"><span>ESPECTRO DE DISEÑO · NTE E.030</span><span>Sa / g vs T (s)</span></div>
-          <canvas id="spec" height="270"></canvas>
-          <div class="ctrls">
-            <label>Zona<select id="sZ"><option value="4">Z4 · 0.45</option><option value="3">Z3 · 0.35</option><option value="2">Z2 · 0.25</option><option value="1">Z1 · 0.10</option></select></label>
-            <label>Suelo<select id="sS"><option value="0">S0</option><option value="1">S1</option><option value="2" selected>S2</option><option value="3">S3</option></select></label>
-            <label>Uso (U)<select id="sU"><option value="1">C · 1.0</option><option value="1.3">B · 1.3</option><option value="1.5">A · 1.5</option></select></label>
-            <label>R<select id="sR"><option>8</option><option selected>6</option><option>4</option><option>3</option></select></label>
-          </div>
-          <div class="readout">
-            <div><span>Tp / TL</span><b id="oT">0.6 / 2.0 s</b></div>
-            <div><span>Sa máx</span><b id="oMax">0.197 g</b></div>
-            <div><span>Sa(T1 = 0.556 s)</span><b id="oT1">0.197 g</b></div>
-          </div>
-          <p class="note">Gráfico interactivo: cambia los parámetros y el espectro se recalcula con las fórmulas de la norma.</p>
-        </div>
+        <figure class="shot" data-full="assets/sw/gui_modal.jpg" data-group="sw" data-cap="Ventana principal del programa: análisis modal espectral del edificio de 5 pisos.">
+          <img src="assets/sw/gui_modal.jpg" alt="Captura del programa: ventana del análisis modal espectral" loading="lazy">
+          <figcaption>Ventana principal con el edificio de 5 pisos</figcaption>
+        </figure>
       </div>
 
       <div class="tpanel" id="t2">
-        <div>
-          <h4>Tiempo-historia lineal en OpenSeesPy</h4>
-          <p>Sometí el edificio a un sismo real: el registro de <strong style="color:var(--ink)">Pisco 2007</strong> de la estación ICA002, de la red de acelerógrafos REDACIS del CISMID.</p>
-          <ul class="checks">
-            <li>Integración paso a paso con el método de Newmark</li>
-            <li>El modelo reproduce los periodos del análisis modal (T1 = 0.556 s)</li>
-            <li>Desplazamientos, derivas y cortantes de cada piso en el tiempo</li>
-            <li>Animación del edificio durante el sismo</li>
-          </ul>
-        </div>
-        <div class="viz">
-          <div class="vt"><span class="live">SIMULACIÓN</span><span>Edificio de 5 pisos · modo 1</span></div>
-          <canvas id="bld" height="300"></canvas>
-          <p class="note">Animación ilustrativa con una señal sintética. En el software, el edificio se mueve con el registro real de Pisco 2007.</p>
+        <div class="span2">
+          <h4>Análisis modal espectral validado en dos edificios</h4>
+          <p>Calcula el espectro de diseño, la participación de masa, las fuerzas y cortantes de cada modo, la combinación modal, la cortante real y las derivas, y revisa las verificaciones de la norma.</p>
+          <div class="restable">
+            <table>
+              <tr><th>Edificio de 5 pisos (aporticado, 3 modos)</th><th>Valor</th></tr>
+              <tr><td>Cortante real en la base</td><td>850.92 tonf</td></tr>
+              <tr><td>Masa participativa (3 modos)</td><td>98.82 %</td></tr>
+              <tr><td>Deriva máxima (piso 1)</td><td>0.00593 ≤ 0.007</td></tr>
+              <tr><td>Desplazamiento de la azotea</td><td>5.99 cm</td></tr>
+              <tr><td>Factor de escala por cortante mínima</td><td>1.124</td></tr>
+            </table>
+            <table>
+              <tr><th>Edificio de 8 pisos (dual, irregular, 4 modos)</th><th>Valor</th></tr>
+              <tr><td>Cortante real en la base</td><td>3 127.24 tonf</td></tr>
+              <tr><td>Deriva máxima</td><td>0.00522</td></tr>
+              <tr><td colspan="2" class="mutedc">Sus modos 3 y 4 caen en el tramo nuevo de la Tabla N° 6 de la E.030-2026.</td></tr>
+            </table>
+          </div>
+          <div class="seg" data-seg="m">
+            <button class="on" data-v="p5">Edificio de 5 pisos</button><button data-v="p8">Edificio de 8 pisos</button>
+          </div>
+          <div class="gal" id="galModal"></div>
         </div>
       </div>
 
       <div class="tpanel" id="t3">
-        <div>
-          <h4>Procesamiento del registro sísmico</h4>
-          <p>Antes de analizar el edificio, el programa trata la señal del acelerógrafo y la estudia en tiempo y en frecuencia.</p>
-          <ul class="checks">
-            <li>Espectro de Fourier para ver el contenido de frecuencias</li>
-            <li>Espectros de respuesta comparados con el espectro de la E.030</li>
-            <li>Velocidad y desplazamiento del suelo por integración</li>
-            <li>Los espectros coinciden con los publicados por el CISMID para la misma estación</li>
-          </ul>
+        <div class="span2">
+          <div class="two">
+            <div>
+              <h4>El edificio frente al sismo real de Pisco 2007</h4>
+              <p>Le agregué al programa un análisis tiempo-historia en <b class="hl">OpenSeesPy</b>. El edificio se somete al registro del sismo de Pisco (15/08/2007, Mw 7.9) medido en la estación <b class="hl">ICA002</b> de la Red Acelerográfica del CISMID-UNI, sin cambios al archivo original.</p>
+              <ul class="checks">
+                <li>Edificio de cortante con 5 masas y resortes <code>zeroLength</code>; rigidez de cada entrepiso deducida del modo 1</li>
+                <li>Periodos de OpenSees 0.556 / 0.193 / 0.124 s frente a 0.556 / 0.193 / 0.126 s de los datos</li>
+                <li>Newmark de aceleración promedio con Δt = 0.01 s: 21 806 pasos, Newton-Raphson en cada paso</li>
+                <li>Espectro de Fourier, espectros de respuesta, intensidad de Arias y escalamiento del art. 47.5</li>
+              </ul>
+            </div>
+            <figure class="shot" data-full="assets/sw/gui_th.jpg" data-group="th" data-cap="Pestaña «Tiempo-historia · Pisco 2007»: animación del edificio en tiempo real.">
+              <img src="assets/sw/gui_th.jpg" alt="Captura del programa: pestaña tiempo-historia con la animación del edificio" loading="lazy">
+              <figcaption>Pestaña «Tiempo-historia · Pisco 2007»</figcaption>
+            </figure>
+          </div>
+          <div class="two" style="margin-top:22px">
+            <figure class="shot gif" data-full="assets/sw/animacion_sismo.gif" data-group="th" data-cap="Animación exportada por el programa: el edificio durante el sismo de Pisco 2007 (componente NS).">
+              <img src="assets/sw/animacion_sismo.gif" alt="Animación del edificio durante el sismo" loading="lazy">
+              <figcaption>Animación exportada por el programa (GIF)</figcaption>
+            </figure>
+            <div class="restable one">
+              <table>
+                <tr><th>Registro real · componente NS</th><th>Lineal</th><th>No lineal</th></tr>
+                <tr><td>Desplazamiento máx. de la azotea</td><td>10.85 cm</td><td>5.53 cm</td></tr>
+                <tr><td>Cortante basal máxima</td><td>1 474 tonf</td><td>415 tonf</td></tr>
+                <tr><td>Deriva máxima</td><td>0.01026</td><td>0.00658</td></tr>
+                <tr><td>Ductilidad máxima μ</td><td>—</td><td>2.54</td></tr>
+                <tr><td>Desplazamiento residual</td><td>0.05 cm</td><td>1.54 cm</td></tr>
+              </table>
+              <p class="mutedc">La deriva no lineal (0.00658) cumple el límite del tiempo-historia, 1.25 × 0.007 = 0.00875 (art. 49.2). Mis espectros de respuesta coinciden con los que publica el CISMID para la misma estación.</p>
+            </div>
+          </div>
+          <div class="gal" id="galTH"></div>
         </div>
-        <div class="code"><span class="c"># Respuesta de un oscilador de 1 GDL · Newmark (aceleración promedio)</span>
-<span class="k">def</span> <span class="f">newmark_sdof</span>(ag, dt, T, xi=<span class="n">0.05</span>):
-    w = <span class="n">2</span>*np.pi/T
-    m, c, k = <span class="n">1.0</span>, <span class="n">2</span>*xi*w, w**<span class="n">2</span>
-    g, b = <span class="n">0.5</span>, <span class="n">0.25</span>
-    u = v = <span class="n">0.0</span>; a = -ag[<span class="n">0</span>]
-    kh = k + g/(b*dt)*c + m/(b*dt**<span class="n">2</span>)
-    umax = <span class="n">0.0</span>
-    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(ag)-<span class="n">1</span>):
-        dp = -m*(ag[i+<span class="n">1</span>]-ag[i]) + (m/(b*dt) + g/b*c)*v \
-             + (m/(<span class="n">2</span>*b) + dt*(g/(<span class="n">2</span>*b)-<span class="n">1</span>)*c)*a
-        du = dp/kh
-        dv = g/(b*dt)*du - g/b*v + dt*(<span class="n">1</span>-g/(<span class="n">2</span>*b))*a
-        da = du/(b*dt**<span class="n">2</span>) - v/(b*dt) - a/(<span class="n">2</span>*b)
-        u, v, a = u+du, v+dv, a+da
-        umax = <span class="f">max</span>(umax, <span class="f">abs</span>(u))
-    <span class="k">return</span> umax*w**<span class="n">2</span>   <span class="c"># Sa = ω² · Sd</span></div>
       </div>
 
       <div class="tpanel" id="t4">
-        <div>
-          <h4>Interfaz de escritorio en PyQt5</h4>
-          <p>Diseñé la interfaz en Qt Designer para que cualquier ingeniero pueda usar el programa sin tocar código.</p>
-          <ul class="checks">
-            <li>Carga y validación de datos desde Excel o CSV</li>
-            <li>Parámetros sísmicos de la norma en listas desplegables</li>
-            <li>Gráficos y animación del edificio durante el sismo</li>
-            <li>Reportes automáticos en Excel y PDF</li>
-          </ul>
+        <div class="span2">
+          <h4>El código, tal como lo escribí</h4>
+          <p>El programa está organizado en una interfaz (Qt Designer), un archivo que conecta la ventana con las funciones y un paquete <code>logica/</code> con los cálculos. Haz clic en un archivo para leerlo aquí mismo.</p>
+          <div class="codebox">
+            <div class="files" id="files"></div>
+            <div class="viewer">
+              <div class="vhead"><span id="vname">main.py</span><a id="vraw" href="assets/code/main.py" target="_blank" rel="noopener">Abrir archivo ↗</a></div>
+              <pre id="vcode" class="codeview">Cargando…</pre>
+            </div>
+          </div>
+          <div class="btns" style="margin-top:18px">
+            <a class="btn pri" href="assets/sw/codigo_fuente_software_sismico.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Descargar el proyecto completo (.zip)</a>
+            <a class="btn ghost" href="https://github.com/JuanErick28/juanerick28.github.io/tree/main/assets/code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>Ver el código en GitHub</a>
+          </div>
         </div>
-        <div class="gui">
-          <div class="bar"><i></i><i></i><i></i>Análisis Sísmico E.030 · PyQt5</div>
-          <div class="body">
-            <div class="side"><span>Datos</span><span>Parámetros</span><span class="on">Espectro</span><span>Modos</span><span>Derivas</span><span>Tiempo-historia</span><span>Reporte</span></div>
-            <div class="main"><canvas id="mini" height="230"></canvas></div>
+      </div>
+
+      <div class="tpanel" id="t5">
+        <div class="span2">
+          <h4>Reportes que genera el programa e infografías del proyecto</h4>
+          <div class="docs">
+            <a class="doc" href="assets/sw/Reporte_modal_edificio_5_pisos.pdf" target="_blank" rel="noopener"><b>PDF</b><span>Reporte del análisis modal espectral · edificio de 5 pisos</span></a>
+            <a class="doc" href="assets/sw/Reporte_modal_edificio_8_pisos.pdf" target="_blank" rel="noopener"><b>PDF</b><span>Reporte del análisis modal espectral · edificio de 8 pisos</span></a>
+            <a class="doc" href="assets/sw/Reporte_tiempo_historia_Pisco_2007.pdf" target="_blank" rel="noopener"><b>PDF</b><span>Reporte del análisis tiempo-historia · sismo de Pisco 2007</span></a>
+          </div>
+          <div class="gal big">
+            <figure data-full="assets/sw/infografia_ET2.jpg" data-group="inf" data-cap="Infografía del programa y sus resultados (modal espectral).">
+              <img src="assets/sw/infografia_ET2.jpg" alt="Infografía del análisis modal espectral" loading="lazy"><figcaption>Infografía · Análisis modal espectral</figcaption></figure>
+            <figure data-full="assets/sw/infografia_tiempo_historia.jpg" data-group="inf" data-cap="Infografía del análisis tiempo-historia con el sismo de Pisco 2007.">
+              <img src="assets/sw/infografia_tiempo_historia.jpg" alt="Infografía del análisis tiempo-historia" loading="lazy"><figcaption>Infografía · Tiempo-historia Pisco 2007</figcaption></figure>
           </div>
         </div>
       </div>
 
       <div class="kpis">
-        <div class="kpi"><b>2</b><span>edificios de validación (5 y 8 pisos)</span></div>
+        <div class="kpi"><b>4 700+</b><span>líneas de código propio, en 9 archivos</span></div>
         <div class="kpi"><b>T1 = 0.556 s</b><span>periodo reproducido en OpenSeesPy</span></div>
-        <div class="kpi"><b>ICA002</b><span>Pisco 2007 · REDACIS-CISMID</span></div>
-        <div class="kpi"><b>Excel + PDF</b><span>reportes técnicos automáticos</span></div>
+        <div class="kpi"><b>21 806</b><span>pasos de Newmark con el registro real</span></div>
+        <div class="kpi"><b>2 edificios</b><span>de validación: 5 y 8 pisos</span></div>
       </div>
     </article>
 
-    <div class="projs">
-      <article class="proj reveal d1">
-        <div class="art"><svg viewBox="0 0 400 170" id="artBld" preserveAspectRatio="xMidYMid slice"></svg></div>
-        <span class="pill">ETABS</span><span class="pill">NTE E.030</span><span class="pill">NTE E.060</span><span class="pill">ACI 318</span>
-        <h3>Análisis sísmico y diseño estructural de un edificio multiuso de concreto armado</h3>
-        <p>Proyecto de Estructuras en Edificaciones · TEDI · 2026 · Certificado de Alto Rendimiento</p>
-        <ul>
-          <li>Edificio de 4 niveles con muros estructurales (zona 4, suelo S2, R = 6)</li>
-          <li>Análisis estático y modal espectral, con la cortante dinámica escalada al 90 %</li>
-          <li>Control de derivas e irregularidades según la E.030</li>
-          <li>Diseño de losas, vigas, columnas, placas (diagramas de interacción) y zapatas, hasta los planos</li>
-        </ul>
-      </article>
-      <article class="proj reveal d2">
-        <div class="art"><svg viewBox="0 0 400 170" id="artBeam" preserveAspectRatio="xMidYMid slice"></svg></div>
-        <span class="pill">ACI 318-19</span><span class="pill">Eurocódigo 2</span><span class="pill">E.060</span><span class="pill">DIC</span>
-        <h3>Control de fisuración en concreto armado: revisión técnica</h3>
-        <p>Trabajo final de Concreto Armado I · UNI · 2026</p>
-        <ul>
-          <li>Comparación de los criterios del ACI 318-19, el Eurocódigo 2 y la E.060</li>
-          <li>Modelos de ancho de fisura de Gergely-Lutz y de Frosch</li>
-          <li>Análisis de ensayos en vigas medidos con correlación digital de imágenes (DIC)</li>
-        </ul>
-      </article>
-    </div>
+    <!-- ===== PROYECTO 2: G06 ===== -->
+    <article class="feature small reveal">
+      <div class="fhead">
+        <div>
+          <span class="pill hot">Trabajo grupal · Grupo 6</span><span class="pill">2026-II</span><span class="pill">Ingeniería Sismorresistente · ES-831G</span>
+          <h3>Análisis estático equivalente de un hotel de 9 niveles en Huaraz: cuatro modelos, de OpenSeesPy a la API de ETABS</h3>
+          <div class="meta">OpenSeesPy · API de ETABS 22.6 · NumPy · SciPy · pandas · Matplotlib · openpyxl · NTE E.030-2026, E.020 y E.060</div>
+        </div>
+      </div>
+      <div class="pbody">
+        <div>
+          <p>Analizamos un hotel de concreto armado con pórticos, en zona 3 y suelo S3, con cuatro modelos cada vez más detallados: <b class="hl">M1</b> de 1 GDL, <b class="hl">M2</b> edificio de corte, <b class="hl">M3</b> pórticos 2D en OpenSeesPy y <b class="hl">M4</b> edificio 3D construido en ETABS desde la API de Python.</p>
+          <div class="restable one">
+            <table>
+              <tr><th>Resultado</th><th>Valor</th></tr>
+              <tr><td>Cortante basal V (X = Y)</td><td>5 012.11 kN (12.94 % de P)</td></tr>
+              <tr><td>T1 de M1 / M2 / M3 / M4 (X)</td><td>0.575 / 0.567 / 0.599 / 0.599 s</td></tr>
+              <tr><td>Deriva inelástica máx. con torsión</td><td>X 0.00626 · Y 0.00552 (≤ 0.007)</td></tr>
+              <tr><td>Índice de estabilidad Q máx.</td><td>0.053 (no requiere P-Δ)</td></tr>
+              <tr><td>Verificaciones del modelo ETABS</td><td>27 / 27</td></tr>
+            </table>
+          </div>
+          <p class="mutedc">Las vigas de partida (0.35 × 0.70 m) no cumplían la deriva, así que el cuaderno las cambió a 0.35 × 0.80 m. Al final corre un registro de 85 verificaciones automáticas.</p>
+        </div>
+        <figure class="shot" data-full="assets/g06/P26_vista_extruida.jpg" data-group="g06" data-cap="Modelo M4 en ETABS, creado desde la API de Python: vista extruida.">
+          <img src="assets/g06/P26_vista_extruida.jpg" alt="Modelo 3D del hotel en ETABS" loading="lazy"><figcaption>Modelo M4 en ETABS, creado desde Python</figcaption></figure>
+      </div>
+      <div class="gal pad" id="galG06"></div>
+    </article>
+
+    <!-- ===== PROYECTO 3: ENTREGABLE 1 ===== -->
+    <article class="feature small reveal">
+      <div class="fhead">
+        <div>
+          <span class="pill hot">El punto de partida</span><span class="pill">2026</span><span class="pill">Python + IA · AECODE – CIP</span>
+          <h3>Análisis dinámico modal espectral de un edificio de 5 pisos en un cuaderno de Python</h3>
+          <div class="meta">Jupyter · NumPy · pandas · Matplotlib · openpyxl · NTE E.030</div>
+        </div>
+      </div>
+      <div class="pbody">
+        <div>
+          <p>Aquí empezó todo. Con los periodos, las formas de modo y las masas de un edificio aporticado de 5 pisos, el cuaderno hace el análisis modal espectral completo y obtiene el <b class="hl">diagrama de fuerzas cortantes real por piso</b>.</p>
+          <ul class="checks">
+            <li>Factor C, espectro Sa, frecuencias y desplazamientos espectrales</li>
+            <li>Participación de masa, fuerzas y cortantes de cada modo</li>
+            <li>Combinación de los 3 modos y cortante real Vreal = 0.75 · R · Vrnc_h</li>
+            <li>Reporte en Excel de 5 hojas, 5 gráficos, 3 animaciones y una infografía</li>
+          </ul>
+          <p class="mutedc">Luego llevé este mismo análisis a la ventana del programa principal.</p>
+        </div>
+        <figure class="shot" data-full="assets/e1/infografia.jpg" data-group="e1" data-cap="Infografía del Entregable 1: análisis sísmico modal espectral.">
+          <img src="assets/e1/infografia.jpg" alt="Infografía del análisis modal espectral" loading="lazy" style="max-height:520px;object-fit:contain;background:#fff"><figcaption>Infografía del cuaderno</figcaption></figure>
+      </div>
+      <div class="gal pad" id="galE1"></div>
+    </article>
   </div>
 </section>
 
@@ -725,17 +830,22 @@ const counts={all:CERTS.length}; CERTS.forEach(c=>c[5].forEach(k=>counts[k]=(cou
     $$('.cert').forEach(e=>e.classList.toggle('hide',k!=='all'&&!e.dataset.cats.split(' ').includes(k)));};
   fil.appendChild(b);
 });
-/* lightbox */
-let cur=0; const lb=$('#lb');
-function visible(){return $$('.cert:not(.hide)').map(e=>+e.dataset.i)}
-function show(i){cur=i;const c=CERTS[i];$('#lbimg').src=`assets/certs/${c[0]}.jpg`;$('#lbimg').alt=c[1];$('#lbcap').innerHTML=`<b>${c[1]}</b>${c[2]} · ${c[3]}${c[4]?' · '+c[4]:''}`}
-function openLB(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+/* lightbox (generic) */
+const lb=$('#lb');let LIST=[],cur=0;
+function show(i){cur=i;const it=LIST[i];$('#lbimg').src=it.src;$('#lbimg').alt=it.alt||'';$('#lbcap').innerHTML=it.cap}
+function openList(list,i){LIST=list;show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
 function closeLB(){lb.classList.remove('open');document.body.style.overflow=''}
-function step(d){const v=visible();let p=v.indexOf(cur);if(p<0)p=0;show(v[(p+d+v.length)%v.length])}
+function step(d){show((cur+d+LIST.length)%LIST.length)}
 $('#lbx').onclick=closeLB;$('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-$$('.award').forEach(a=>a.addEventListener('click',()=>openLB(CERTS.findIndex(c=>c[0]===a.dataset.cert))));
+const certItem=i=>({src:`assets/certs/${CERTS[i][0]}.jpg`,alt:CERTS[i][1],cap:`<b>${CERTS[i][1]}</b>${CERTS[i][2]} · ${CERTS[i][3]}${CERTS[i][4]?' · '+CERTS[i][4]:''}`,i});
+function openLB(i){const l=$$('.cert:not(.hide)').map(e=>certItem(+e.dataset.i));let p=l.findIndex(x=>x.i===i);if(p<0){l.push(certItem(i));p=l.length-1}openList(l,p)}
+$$('.award').forEach(a=>a.addEventListener('click',()=>openList([certItem(CERTS.findIndex(c=>c[0]===a.dataset.cert))],0)));
+/* figures with data-full, grouped */
+document.addEventListener('click',e=>{const f=e.target.closest('[data-full]');if(!f)return;const g=f.dataset.group;
+  const els=$$(`[data-full][data-group="${g}"]`).filter(x=>x.offsetParent!==null);
+  openList(els.map(x=>({src:x.dataset.full,cap:`<b>${x.dataset.cap||''}</b>`})),Math.max(0,els.indexOf(f)))});
 
 /* ---------- nav ---------- */
 const nav=$('#nav'),totop=$('#totop');
@@ -761,120 +871,50 @@ let ri=0,ci=0,del=false;const ty=$('#typed');
   if(!del&&ci<w.length){ci++;setTimeout(tick,65)}else if(!del){del=true;setTimeout(tick,1700)}
   else if(ci>0){ci--;setTimeout(tick,32)}else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,250)}})();
 
-/* ---------- canvas helpers ---------- */
-function fit(cv){const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight||+cv.getAttribute('height');cv.width=w*r;cv.height=h*r;const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);return {x,w,h}}
-function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
-/* synthetic ground motion (decorative) */
-function quake(n,seed){const r=rnd(seed),a=new Float32Array(n);let p1=r()*6,p2=r()*6,p3=r()*6;
-  for(let i=0;i<n;i++){const t=i/n,env=Math.pow(t/0.22,2)*Math.exp(2*(1-t/0.22))*(t<0.22?1:1)*Math.exp(-Math.max(0,t-0.22)*3.2);
-    a[i]=env*(Math.sin(i*0.31+p1)*.5+Math.sin(i*0.73+p2)*.35+Math.sin(i*1.37+p3)*.25+(r()-.5)*.55)}return a}
-
-/* ---------- hero seismograph ---------- */
-(function(){const cv=$('#seis');let C,lines=[],t=0;
+/* ---------- hero: real record, Pisco 2007 · ICA002 (CISMID) ---------- */
+function fit(cv){const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*r;cv.height=h*r;const x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);return {x,w,h}}
+fetch('assets/ica002_pisco2007.json').then(r=>r.json()).then(REC=>{const cv=$('#seis');let C,lines=[],t=0;const comps=['NS','EW','UD'];
   function init(){C=fit(cv);lines=[];const n=Math.max(5,Math.round(C.h/120));
-    for(let k=0;k<n;k++)lines.push({y:(k+.5)*C.h/n,data:quake(2400,17+k*31),off:Math.random()*2400,amp:14+Math.random()*26,hue:k%3})}
+    for(let k=0;k<n;k++){const d=REC[comps[k%3]];lines.push({y:(k+.5)*C.h/n,data:d,off:(k*577)%d.length,amp:k%3===0?38:26,hue:k%3})}}
   function draw(){const {x,w,h}=C;x.clearRect(0,0,w,h);
-    lines.forEach((L,k)=>{const col=L.hue===0?'255,181,71':L.hue===1?'79,216,255':'148,170,220';
-      const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.75,`rgba(${col},.22)`);g.addColorStop(.97,`rgba(${col},.55)`);g.addColorStop(1,`rgba(${col},0)`);
+    lines.forEach(L=>{const col=L.hue===0?'255,181,71':L.hue===1?'79,216,255':'148,170,220';const N=L.data.length;
+      const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.75,`rgba(${col},.22)`);g.addColorStop(.97,`rgba(${col},.6)`);g.addColorStop(1,`rgba(${col},0)`);
       x.strokeStyle=g;x.lineWidth=1.3;x.beginPath();
-      for(let px=0;px<=w;px+=2){const idx=Math.floor((px/2+L.off+t*(1+k*.15)))%2400;const v=L.data[idx]*L.amp;px?x.lineTo(px,L.y+v):x.moveTo(px,L.y+v)}x.stroke();
-      const hx=w*.97,idx=Math.floor((hx/2+L.off+t*(1+k*.15)))%2400;x.fillStyle=`rgba(${col},.9)`;x.beginPath();x.arc(hx,L.y+L.data[idx]*L.amp,2.6,0,7);x.fill()});
-    t+=reduce?0:1.4;requestAnimationFrame(draw)}
-  init();addEventListener('resize',init);draw()})();
-
-/* ---------- E.030 spectrum ---------- */
-const ZV={4:.45,3:.35,2:.25,1:.10};
-const SV={4:[.8,1,1.05,1.1],3:[.8,1,1.15,1.2],2:[.8,1,1.2,1.4],1:[.8,1,1.6,2.0]};
-const TP=[.3,.4,.6,1.0],TL=[3.0,2.5,2.0,1.6];
-function Cf(T,tp,tl){return T<tp?2.5:T<tl?2.5*tp/T:2.5*tp*tl/(T*T)}
-let specAnim=0,specT0=0;
-function drawSpec(cvId,opts={}){const cv=$(cvId);if(!cv||!cv.clientWidth)return;const {x,w,h}=fit(cv);
-  const z=+($('#sZ')?.value||4),s=+($('#sS')?.value||2),U=+($('#sU')?.value||1),R=+($('#sR')?.value||6);
-  const Z=ZV[z],S=SV[z][s],tp=TP[s],tl=TL[s],k=Z*U*S/R;
-  const pad={l:44,r:12,t:12,b:30},W=w-pad.l-pad.r,H=h-pad.t-pad.b,Tmax=4,ymax=Math.max(.15,Math.ceil(k*2.5*1.15*20)/20);
-  const X=T=>pad.l+T/Tmax*W,Y=v=>pad.t+H-v/ymax*H;
-  x.font='10.5px JetBrains Mono, monospace';x.fillStyle='#7584a6';x.strokeStyle='rgba(148,170,220,.12)';x.lineWidth=1;
-  for(let i=0;i<=4;i++){const T=i;x.beginPath();x.moveTo(X(T),pad.t);x.lineTo(X(T),pad.t+H);x.stroke();x.fillText(T.toFixed(0),X(T)-3,h-10)}
-  const ys=5;for(let i=0;i<=ys;i++){const v=ymax*i/ys;x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(pad.l+W,Y(v));x.stroke();x.fillText(v.toFixed(2),4,Y(v)+3)}
-  const prog=opts.prog??1;
-  /* fill */
-  const g=x.createLinearGradient(0,pad.t,0,pad.t+H);g.addColorStop(0,'rgba(255,181,71,.35)');g.addColorStop(1,'rgba(255,181,71,0)');
-  x.beginPath();x.moveTo(X(0),Y(0));const N=400;for(let i=0;i<=N*prog;i++){const T=i/N*Tmax;x.lineTo(X(T),Y(k*Cf(T,tp,tl)))}x.lineTo(X(Tmax*prog),Y(0));x.closePath();x.fillStyle=g;x.fill();
-  x.beginPath();for(let i=0;i<=N*prog;i++){const T=i/N*Tmax;const yy=Y(k*Cf(T,tp,tl));i?x.lineTo(X(T),yy):x.moveTo(X(T),yy)}x.strokeStyle='#ffb547';x.lineWidth=2.4;x.stroke();
-  /* Tp TL markers */
-  x.setLineDash([4,4]);x.strokeStyle='rgba(79,216,255,.55)';x.lineWidth=1;[tp,tl].forEach((T,i)=>{x.beginPath();x.moveTo(X(T),pad.t);x.lineTo(X(T),pad.t+H);x.stroke();x.fillStyle='#4fd8ff';x.fillText(i?'TL':'Tp',X(T)+4,pad.t+12)});x.setLineDash([]);
-  /* T1 */
-  if(prog>.2){const T1=.556,v=k*Cf(T1,tp,tl);x.fillStyle='#5be3a3';x.beginPath();x.arc(X(T1),Y(v),5,0,7);x.fill();x.strokeStyle='rgba(91,227,163,.35)';x.lineWidth=6;x.beginPath();x.arc(X(T1),Y(v),9,0,7);x.stroke();x.fillStyle='#5be3a3';x.fillText('T1',X(T1)+10,Y(v)-8)}
-  if(!opts.mini){$('#oT').textContent=`${tp} / ${tl} s`;$('#oMax').textContent=(k*2.5).toFixed(3)+' g';$('#oT1').textContent=(k*Cf(.556,tp,tl)).toFixed(3)+' g'}
-}
-function animSpec(){const t0=performance.now();(function f(t){const p=reduce?1:Math.min((t-t0)/1300,1);drawSpec('#spec',{prog:1-Math.pow(1-p,3)});if(p<1)requestAnimationFrame(f)})(t0)}
-['#sZ','#sS','#sU','#sR'].forEach(s=>$(s).addEventListener('change',animSpec));
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){animSpec();o.disconnect()}}),{threshold:.3}).observe($('#spec'));
-addEventListener('resize',()=>{drawSpec('#spec');drawSpec('#mini',{mini:true})});
-
-/* ---------- building animation ---------- */
-(function(){const cv=$('#bld');let C,t=0,running=false;const ag=quake(1800,99),n=5;
-  const phi=[.2,.43,.66,.86,1];
-  function draw(){if(!running)return;if(!C||C.w!==cv.clientWidth)C=fit(cv);const {x,w,h}=C;x.clearRect(0,0,w,h);
-    const i=Math.floor(t)%ag.length,base=h-70,storyH=(base-20)/n,bw=Math.min(170,w*.38),cx=w*.5;
-    /* response: lagged filtered signal */
-    let resp=0;for(let j=0;j<40;j++){resp+=ag[(i-j+ag.length)%ag.length]*Math.exp(-j/14)*Math.sin(j*.38+.6)}resp*=.9;
-    const gx=ag[i]*10;
-    /* ground */
-    x.fillStyle='rgba(148,170,220,.08)';x.fillRect(0,base,w,6);
-    x.strokeStyle='rgba(148,170,220,.25)';for(let k=0;k<w;k+=14){x.beginPath();x.moveTo(k+gx,base+6);x.lineTo(k-8+gx,base+14);x.stroke()}
-    /* floors */
-    const pts=[[cx-bw/2+gx,base,cx+bw/2+gx,base]];
-    for(let f=1;f<=n;f++){const d=gx+resp*42*phi[f-1];const y=base-f*storyH;pts.push([cx-bw/2+d,y,cx+bw/2+d,y])}
-    for(let f=1;f<=n;f++){const [a1,y1,b1]=pts[f-1],[a2,y2,b2]=pts[f];
-      const drift=Math.abs((a2-a1))/storyH;const hot=Math.min(1,drift*9);
-      const col=`rgba(${Math.round(79+176*hot)},${Math.round(216-120*hot)},${Math.round(255-170*hot)},.95)`;
-      x.strokeStyle=col;x.lineWidth=4;x.lineCap='round';
-      [[a1,a2],[(a1+b1)/2,(a2+b2)/2],[b1,b2]].forEach(([p,q])=>{x.beginPath();x.moveTo(p,y1);x.quadraticCurveTo((p+q)/2+(q-p)*.15,(y1+y2)/2,q,y2);x.stroke()});
-      x.strokeStyle='#e8eefc';x.lineWidth=5;x.beginPath();x.moveTo(a2-6,y2);x.lineTo(b2+6,y2);x.stroke();
-      x.fillStyle='rgba(255,181,71,.9)';x.beginPath();x.arc(b2+16,y2,3,0,7);x.fill()}
-    /* deformed shape trace */
-    x.strokeStyle='rgba(255,181,71,.6)';x.setLineDash([3,4]);x.lineWidth=1.2;x.beginPath();pts.forEach((p,k)=>{k?x.lineTo(p[2]+16,p[1]):x.moveTo(p[2]+16,p[1])});x.stroke();x.setLineDash([]);
-    /* accelerogram strip */
-    const sy=h-26;x.strokeStyle='rgba(255,93,108,.85)';x.lineWidth=1.2;x.beginPath();const span=600;
-    for(let px=0;px<w;px+=1.5){const j=i-span+Math.floor(px/w*span);const v=j>=0?ag[j%ag.length]*16:0;px?x.lineTo(px,sy+v):x.moveTo(px,sy+v)}x.stroke();
-    x.fillStyle='#7584a6';x.font='10.5px JetBrains Mono, monospace';x.fillText('üg(t)',6,sy-18);
-    x.fillText('t = '+(i*0.01).toFixed(2)+' s',w-92,16);
-    const roof=pts[n][2]-pts[0][2];x.fillStyle='#ffb547';x.fillText('Δtecho '+(roof>=0?'+':'')+(roof/4).toFixed(1)+' cm',w-130,32);
-    t+=reduce?0:1.5;requestAnimationFrame(draw)}
-  new IntersectionObserver(es=>es.forEach(e=>{const was=running;running=e.isIntersecting&&cv.offsetParent!==null;if(running&&!was)draw()})).observe(cv);
-  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{const was=running;running=cv.offsetParent!==null;C=null;if(running&&!was)draw()},30)}));
-})();
+      for(let px=0;px<=w;px+=2){const idx=Math.floor(px/2+L.off+t)%N;const v=-L.data[idx]*L.amp;px?x.lineTo(px,L.y+v):x.moveTo(px,L.y+v)}x.stroke();
+      const hx=w*.97,idx=Math.floor(hx/2+L.off+t)%N;x.fillStyle=`rgba(${col},.9)`;x.beginPath();x.arc(hx,L.y-L.data[idx]*L.amp,2.6,0,7);x.fill()});
+    t+=reduce?0:1.2;requestAnimationFrame(draw)}
+  init();addEventListener('resize',init);draw()}).catch(()=>{});
 
 /* ---------- tabs ---------- */
-$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  $$('.tpanel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
-  if(b.dataset.t==='t1')animSpec();if(b.dataset.t==='t4')setTimeout(()=>drawSpec('#mini',{mini:true}),20)});
+let codeLoaded=false;
+$$('.tab').forEach(b=>b.onclick=()=>{const art=b.closest('.feature');art.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  art.querySelectorAll('.tpanel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));if(b.dataset.t==='t4'&&!codeLoaded)loadCode('main.py')});
 
-/* ---------- project art ---------- */
-(function(){const s=$('#artBld');let h='';const ox=60;
-  h+=`<defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(148,170,220,.08)"/></pattern></defs><rect width="400" height="170" fill="url(#gp)"/>`;
-  for(let f=0;f<4;f++){const y=150-f*32;h+=`<rect x="${ox}" y="${y-32}" width="150" height="32" fill="none" stroke="rgba(79,216,255,.5)"/>`;
-    [0,50,100,150].forEach(c=>h+=`<line x1="${ox+c}" y1="${y}" x2="${ox+c}" y2="${y-32}" stroke="#4fd8ff" stroke-width="3"/>`);
-    h+=`<rect x="${ox+60}" y="${y-32}" width="30" height="32" fill="rgba(255,181,71,.25)" stroke="#ffb547"/>`}
-  h+=`<line x1="40" y1="150" x2="230" y2="150" stroke="#e8eefc" stroke-width="2"/>`;
-  /* interaction diagram */
-  let p='';for(let i=0;i<=60;i++){const a=i/60*Math.PI;const M=Math.sin(a)*(1-0.25*Math.cos(a))*70,P=Math.cos(a)*60;p+=(i?'L':'M')+(290+M)+' '+(85-P)}
-  h+=`<line x1="290" y1="20" x2="290" y2="150" stroke="rgba(148,170,220,.35)"/><line x1="285" y1="85" x2="380" y2="85" stroke="rgba(148,170,220,.35)"/>`;
-  h+=`<path d="${p}" fill="rgba(255,181,71,.12)" stroke="#ffb547" stroke-width="2.2" class="drawp"/>`;
-  h+=`<text x="300" y="30" fill="#7584a6" font-family="JetBrains Mono" font-size="10">P–M</text>`;
-  s.innerHTML=h;
-  const b=$('#artBeam');let q=`<rect width="400" height="170" fill="url(#gp)"/>`;
-  q+=`<rect x="30" y="60" width="340" height="50" fill="rgba(148,170,220,.08)" stroke="rgba(148,170,220,.5)"/>`;
-  q+=`<line x1="34" y1="102" x2="366" y2="102" stroke="#4fd8ff" stroke-width="3"/>`;
-  const r=rnd(7);for(let i=0;i<14;i++){const xx=60+i*22+r()*8,len=14+r()*22*Math.sin(Math.PI*(i+1)/15);let d=`M${xx} 110`;let yy=110;for(let k=0;k<5;k++){yy-=len/5;d+=` L${xx+(r()-.5)*5} ${yy}`}
-    q+=`<path d="${d}" stroke="#ff5d6c" stroke-width="1.4" fill="none" opacity="${.5+.5*Math.sin(Math.PI*(i+1)/15)}"/>`}
-  q+=`<polygon points="200,58 192,40 208,40" fill="#ffb547"/><line x1="200" y1="20" x2="200" y2="40" stroke="#ffb547" stroke-width="2"/>`;
-  q+=`<polygon points="45,110 35,128 55,128" fill="none" stroke="#e8eefc"/><circle cx="355" cy="118" r="7" fill="none" stroke="#e8eefc"/>`;
-  for(let i=0;i<34;i++)for(let j=0;j<5;j++)q+=`<circle cx="${36+i*10}" cy="${64+j*10}" r=".9" fill="rgba(79,216,255,.4)"/>`;
-  q+=`<text x="36" y="150" fill="#7584a6" font-family="JetBrains Mono" font-size="10">DIC · ancho de fisura w</text>`;
-  b.innerHTML=q;
-})();
+/* ---------- galleries (his own figures) ---------- */
+function gal(el,group,items){el.innerHTML=items.map(([src,cap])=>`<figure data-full="${src}" data-group="${group}" data-cap="${cap}"><img src="${src}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}
+const MOD=[['figura1_espectro','Espectro de diseño de la E.030'],['figura2_formas_modales','Formas de modo'],['figura3_cortantes_por_modo','Cortantes por piso en cada modo'],['figura4_combinaciones','Combinación modal'],['figura5_cortante_real','Fuerzas sísmicas y cortante real por piso'],['figura6_derivas','Desplazamientos y derivas frente al límite']];
+function modal(p){const items=MOD.map(([f,c])=>[`assets/sw/${p}_${f}.jpg`,c]);const nm=p==='p5'?3:4;for(let i=1;i<=nm;i++)items.push([`assets/sw/${p}_modo_${i}.gif`,`Animación del modo ${i} (GIF exportado)`]);gal($('#galModal'),'mod',items)}
+modal('p5');$$('[data-seg="m"] button').forEach(b=>b.onclick=()=>{$$('[data-seg="m"] button').forEach(x=>x.classList.remove('on'));b.classList.add('on');modal(b.dataset.v)});
+gal($('#galTH'),'th',[['assets/sw/th1_acelerogramas.jpg','Acelerogramas NS, EW y UD · ICA002'],['assets/sw/th2_espectro_fourier.jpg','Espectro de Fourier'],['assets/sw/th3_espectros_respuesta.jpg','Espectros de respuesta frente a la E.030-2026'],['assets/sw/th4_desplazamiento_azotea.jpg','Desplazamiento de la azotea: lineal y no lineal'],['assets/sw/th5_histeresis.jpg','Lazo histerético del entrepiso 2'],['assets/sw/th6_derivas.jpg','Derivas máximas por entrepiso'],['assets/sw/th7_cortantes.jpg','Cortantes máximas por entrepiso'],['assets/sw/th8_modelo_opensees.jpg','Modelo en OpenSeesPy y ley bilineal']]);
+gal($('#galG06'),'g06',[['assets/g06/F19_1_cuatro_modelos.jpg','Los cuatro modelos: M1, M2, M3 y M4'],['assets/g06/A1_M3_carga_AE.gif','Animación: carga incremental en el pórtico M3'],['assets/g06/A2_planta_torsion_accidental.gif','Animación: giro del diafragma por torsión accidental'],['assets/g06/F03_1_geometria_planta_elevaciones.jpg','Planta y elevaciones del hotel'],['assets/g06/F05_2_factor_C.jpg','Factor de amplificación sísmica C'],['assets/g06/F10_1_fuerzas_y_cortantes_AE.jpg','Fuerzas y cortantes del análisis estático'],['assets/g06/F14_2_M3_deformada_momentos.jpg','M3 en OpenSeesPy: deformada y momentos'],['assets/g06/F17_1_comparacion_por_nivel.jpg','Comparación por nivel entre modelos'],['assets/g06/F17_2_rigidez_y_periodos.jpg','Rigidez de entrepiso y periodos'],['assets/g06/P01_vista_general.jpg','ETABS: vista general del modelo M4'],['assets/g06/P30_deformada.jpg','ETABS: deformada'],['assets/g06/P34_momentos_portico_F.jpg','ETABS: momentos en el pórtico F'],['assets/g06/FM4_2_derivas.jpg','M4: derivas frente al límite de la E.030'],['assets/g06/FM4_4_periodos.jpg','Periodo fundamental según el modelo'],['assets/g06/FM4_5_torsion_estabilidad.jpg','Torsión e índice de estabilidad']]);
+gal($('#galE1'),'e1',[['assets/e1/figura4_espectro.jpg','Espectro inelástico de diseño'],['assets/e1/figura5_formas_modales.jpg','Formas de los tres modos'],['assets/e1/figura1_fuerzas_y_cortantes.jpg','Fuerzas y cortantes de cada modo'],['assets/e1/figura2_combinaciones.jpg','Combinación de las respuestas modales'],['assets/e1/figura3_cortante_real.jpg','Diagrama de fuerzas cortantes reales'],['assets/e1/modo_1.gif','Animación del modo 1 (GIF)']]);
+
+/* ---------- code viewer (his source files) ---------- */
+const FILES=[['Programa',[['main.py','Arma la ventana y conecta botones, menús y tablas con las funciones'],['requirements.txt','Dependencias (Python 3.12)'],['README.md','Documentación del proyecto'],['estilos.qss','Tema visual de la interfaz']]],
+ ['logica/',[['logica/analisis_sismico.py','Análisis modal espectral y analizar()'],['logica/tiempo_historia.py','Modelo en OpenSeesPy, tiempo-historia lineal y no lineal'],['logica/registro_sismico.py','Registro del CISMID, Fourier, espectros, Arias'],['logica/graficos.py','Gráficos y animación de los modos'],['logica/graficos_th.py','Gráficos y animación del tiempo-historia'],['logica/reportes.py','Reportes en Excel y PDF, PNG y GIF'],['logica/datos.py','Lectura y validación de Excel/CSV'],['logica/__init__.py','Paquete']]],
+ ['ui/',[['ui/ventana_principal.ui','Diseño en Qt Designer'],['ui/ventana_principal_ui.py','Código generado con pyuic5']]],
+ ['datos/registros/',[['datos/registros/FUENTE_DEL_REGISTRO.md','Fuente del registro de Pisco 2007']]]];
+const fl=$('#files');
+FILES.forEach(([g,list])=>{fl.insertAdjacentHTML('beforeend',`<div class="grp">${g}</div>`);list.forEach(([p,d])=>{const b=document.createElement('button');b.dataset.p=p;b.innerHTML=`${p.split('/').pop()}<small>${d}</small>`;b.onclick=()=>loadCode(p);fl.appendChild(b)})});
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW=/\b(def|class|return|import|from|as|if|elif|else|for|while|in|not|and|or|is|None|True|False|try|except|finally|with|lambda|yield|raise|pass|break|continue|global|self)\b/g;
+function hiCode(t){return esc(t).replace(KW,'<span class="k">$1</span>').replace(/\b(\d+\.?\d*(?:e-?\d+)?)\b/g,'<span class="n">$1</span>')}
+function hiPy(line){let out='',m,last=0;const re=/(#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g;
+  while((m=re.exec(line))){out+=hiCode(line.slice(last,m.index));out+=m[1]?`<span class="c">${esc(m[1])}</span>`:`<span class="s">${esc(m[2])}</span>`;last=re.lastIndex}
+  return out+hiCode(line.slice(last))}
+async function loadCode(p){codeLoaded=true;$$('#files button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('#vname').textContent=p;$('#vraw').href='assets/code/'+p;
+  const v=$('#vcode');v.textContent='Cargando…';try{const t=await (await fetch('assets/code/'+p)).text();const py=p.endsWith('.py');
+    v.innerHTML=t.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${py?hiPy(l):esc(l)}`).join('\n');v.scrollTop=0}catch(e){v.textContent='No se pudo cargar el archivo.'}}
 </script>
 </body>
 </html>
