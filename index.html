@@ -642,31 +642,6 @@ code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.06);pa
       <div class="gal pad" id="galG06"></div>
     </article>
 
-    <!-- ===== PROYECTO 3: ENTREGABLE 1 ===== -->
-    <article class="feature small reveal">
-      <div class="fhead">
-        <div>
-          <span class="pill hot">El punto de partida</span><span class="pill">2026</span><span class="pill">Python + IA · AECODE – CIP</span>
-          <h3>Análisis dinámico modal espectral de un edificio de 5 pisos en un cuaderno de Python</h3>
-          <div class="meta">Jupyter · NumPy · pandas · Matplotlib · openpyxl · NTE E.030</div>
-        </div>
-      </div>
-      <div class="pbody">
-        <div>
-          <p>Aquí empezó todo. Con los periodos, las formas de modo y las masas de un edificio aporticado de 5 pisos, el cuaderno hace el análisis modal espectral completo y obtiene el <b class="hl">diagrama de fuerzas cortantes real por piso</b>.</p>
-          <ul class="checks">
-            <li>Factor C, espectro Sa, frecuencias y desplazamientos espectrales</li>
-            <li>Participación de masa, fuerzas y cortantes de cada modo</li>
-            <li>Combinación de los 3 modos y cortante real Vreal = 0.75 · R · Vrnc_h</li>
-            <li>Reporte en Excel de 5 hojas, 5 gráficos, 3 animaciones y una infografía</li>
-          </ul>
-          <p class="mutedc">Luego llevé este mismo análisis a la ventana del programa principal.</p>
-        </div>
-        <figure class="shot" data-full="assets/e1/infografia.jpg" data-group="e1" data-cap="Infografía del Entregable 1: análisis sísmico modal espectral.">
-          <img src="assets/e1/infografia.jpg" alt="Infografía del análisis modal espectral" loading="lazy" style="max-height:520px;object-fit:contain;background:#fff"><figcaption>Infografía del cuaderno</figcaption></figure>
-      </div>
-      <div class="gal pad" id="galE1"></div>
-    </article>
   </div>
 </section>
 
@@ -989,7 +964,6 @@ function modal(p){const items=MOD.map(([f,c])=>[`assets/sw/${p}_${f}.jpg`,c]);co
 modal('p5');$$('[data-seg="m"] button').forEach(b=>b.onclick=()=>{$$('[data-seg="m"] button').forEach(x=>x.classList.remove('on'));b.classList.add('on');modal(b.dataset.v)});
 gal($('#galTH'),'th',[['assets/sw/th1_acelerogramas.jpg','Acelerogramas NS, EW y UD · ICA002'],['assets/sw/th2_espectro_fourier.jpg','Espectro de Fourier'],['assets/sw/th3_espectros_respuesta.jpg','Espectros de respuesta frente a la E.030-2026'],['assets/sw/th4_desplazamiento_azotea.jpg','Desplazamiento de la azotea: lineal y no lineal'],['assets/sw/th5_histeresis.jpg','Lazo histerético del entrepiso 2'],['assets/sw/th6_derivas.jpg','Derivas máximas por entrepiso'],['assets/sw/th7_cortantes.jpg','Cortantes máximas por entrepiso'],['assets/sw/th8_modelo_opensees.jpg','Modelo en OpenSeesPy y ley bilineal']]);
 gal($('#galG06'),'g06',[['assets/g06/F19_1_cuatro_modelos.jpg','Los cuatro modelos: M1, M2, M3 y M4'],['assets/g06/A1_M3_carga_AE.gif','Animación: carga incremental en el pórtico M3'],['assets/g06/A2_planta_torsion_accidental.gif','Animación: giro del diafragma por torsión accidental'],['assets/g06/F03_1_geometria_planta_elevaciones.jpg','Planta y elevaciones del hotel'],['assets/g06/F05_2_factor_C.jpg','Factor de amplificación sísmica C'],['assets/g06/F10_1_fuerzas_y_cortantes_AE.jpg','Fuerzas y cortantes del análisis estático'],['assets/g06/F14_2_M3_deformada_momentos.jpg','M3 en OpenSeesPy: deformada y momentos'],['assets/g06/F17_1_comparacion_por_nivel.jpg','Comparación por nivel entre modelos'],['assets/g06/F17_2_rigidez_y_periodos.jpg','Rigidez de entrepiso y periodos'],['assets/g06/P01_vista_general.jpg','ETABS: vista general del modelo M4'],['assets/g06/P30_deformada.jpg','ETABS: deformada'],['assets/g06/P34_momentos_portico_F.jpg','ETABS: momentos en el pórtico F'],['assets/g06/FM4_2_derivas.jpg','M4: derivas frente al límite de la E.030'],['assets/g06/FM4_4_periodos.jpg','Periodo fundamental según el modelo'],['assets/g06/FM4_5_torsion_estabilidad.jpg','Torsión e índice de estabilidad']]);
-gal($('#galE1'),'e1',[['assets/e1/figura4_espectro.jpg','Espectro inelástico de diseño'],['assets/e1/figura5_formas_modales.jpg','Formas de los tres modos'],['assets/e1/figura1_fuerzas_y_cortantes.jpg','Fuerzas y cortantes de cada modo'],['assets/e1/figura2_combinaciones.jpg','Combinación de las respuestas modales'],['assets/e1/figura3_cortante_real.jpg','Diagrama de fuerzas cortantes reales'],['assets/e1/modo_1.gif','Animación del modo 1 (GIF)']]);
 
 /* ---------- code viewer (his source files) ---------- */
 const FILES=[['Programa',[['main.py','Arma la ventana y conecta botones, menús y tablas con las funciones'],['requirements.txt','Dependencias (Python 3.12)'],['README.md','Documentación del proyecto'],['estilos.qss','Tema visual de la interfaz']]],
