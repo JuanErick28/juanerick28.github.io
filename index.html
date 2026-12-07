@@ -336,6 +336,49 @@ code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.06);pa
 .heronote{position:absolute;right:22px;bottom:22px;z-index:1;font-family:var(--mono);font-size:11px;color:var(--ink3);text-align:right}
 @media(max-width:900px){.two,.pbody,.restable,.gal.big,.docs{grid-template-columns:1fr}.pbody{padding:22px}.gal.pad{padding:0 22px 24px}.codebox{grid-template-columns:1fr;height:auto}.files{max-height:200px;border-right:0;border-bottom:1px solid var(--line)}.codeview{max-height:460px}.heronote{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* momentos (galería de eventos) */
+.event{margin-top:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,var(--bg2),rgba(11,18,34,.55));padding:26px;position:relative;overflow:hidden}
+.event::before{content:"";position:absolute;inset:-1px;border-radius:24px;pointer-events:none;background:radial-gradient(600px 220px at 0% 0%,rgba(255,181,71,.10),transparent 70%)}
+.event.cy::before{background:radial-gradient(600px 220px at 0% 0%,rgba(79,216,255,.10),transparent 70%)}
+.ev-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px;position:relative}
+.ev-head .medal{position:static;flex:0 0 52px}
+.ev-tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.event.cy .ev-tag{color:var(--cyan)}
+.ev-head h3{font-family:var(--head);font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:4px 0 8px}
+.ev-head p{color:var(--ink2);font-size:15px;max-width:760px}
+.mosaic{display:grid;gap:12px;position:relative}
+.mosaic.m1{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,150px)}
+.mosaic.m1 .vid{grid-column:1;grid-row:1/5}
+.mosaic.m1 .a{grid-column:2/4;grid-row:1/3}
+.mosaic.m1 .b{grid-column:4;grid-row:1/3}
+.mosaic.m1 .c{grid-column:2;grid-row:3/5}
+.mosaic.m1 .d{grid-column:3;grid-row:3/5}
+.mosaic.m1 .e{grid-column:4;grid-row:3/5}
+.mosaic.m2{grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,190px)}
+.mosaic.m2 .a{grid-column:1;grid-row:1/3}
+.tile{position:relative;border-radius:16px;overflow:hidden;background:#0a1020;border:1px solid var(--line);cursor:zoom-in;isolation:isolate}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.tile:hover img{transform:scale(1.06)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:13px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(4,7,15,.88));transform:translateY(8px);opacity:0;transition:.35s}
+.tile:hover .cap{transform:none;opacity:1}
+.tile.vid{cursor:default}
+.tile.vid .cap{opacity:1;transform:none}
+.live{position:absolute;top:12px;left:12px;z-index:2;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(4,7,15,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);padding:5px 10px;border-radius:99px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,93,108,.7);animation:livep 1.6s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 8px rgba(255,93,108,0)}100%{box-shadow:0 0 0 0 rgba(255,93,108,0)}}
+.zoomi{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(4,7,15,.55);color:#fff;font-size:14px;opacity:0;transition:.3s}
+.tile:hover .zoomi{opacity:1}
+@media(max-width:900px){
+  .event{padding:18px}
+  .mosaic.m1{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px}
+  .mosaic.m1 .vid{grid-column:1;grid-row:span 3}
+  .mosaic.m1 .a{grid-column:1/3;grid-row:auto}
+  .mosaic.m1 .b,.mosaic.m1 .c,.mosaic.m1 .d,.mosaic.m1 .e{grid-column:auto;grid-row:auto}
+  .mosaic.m1 .b{grid-row:span 2}
+  .mosaic.m2{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}
+  .mosaic.m2 .a{grid-column:1/3;grid-row:span 2}
+  .tile .cap{opacity:1;transform:none;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -686,6 +729,54 @@ code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.06);pa
   </div>
 </section>
 
+<!-- ================= MOMENTOS ================= -->
+<section id="momentos">
+  <div class="wrap">
+    <div class="kicker reveal">Momentos</div>
+    <h2 class="reveal d1">Detrás de los premios</h2>
+    <p class="reveal d2" style="color:var(--ink2);max-width:720px">Los certificados cuentan el resultado; estas fotos cuentan cómo se vivió. Dos competencias de dirección de proyectos en las que me tocó trabajar en equipo y sustentar frente a un jurado.</p>
+
+    <div class="event reveal d2">
+      <div class="ev-head">
+        <div class="medal">1</div>
+        <div>
+          <div class="ev-tag">VI CONCEPMI 2026 · Concurso Nacional de Proyectos</div>
+          <h3>Primer puesto en el Amateur Challenge II</h3>
+          <p>Representé a la UNI con un equipo de seis. En el reto armamos la matriz de riesgos, encontramos una oportunidad de sostenibilidad y la sustentamos ante el jurado.</p>
+        </div>
+      </div>
+      <div class="mosaic m1" data-gal="cp">
+        <div class="tile vid">
+          <span class="live"><i></i>En pleno reto</span>
+          <video src="assets/g_cp_video.mp4" poster="assets/g_cp_video_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="cap">Mi equipo trabajando durante el Amateur Challenge II.</div>
+        </div>
+        <div class="tile a"><img src="assets/g_cp3_t.jpg" data-full="assets/g_cp3.jpg" alt="Foto final del Concurso Nacional de Proyectos CONCEPMI" loading="lazy"><span class="zoomi">⤢</span><div class="cap">Foto final con las universidades participantes del VI CONCEPMI.</div></div>
+        <div class="tile b"><img src="assets/g_cp1_t.jpg" data-full="assets/g_cp1.jpg" alt="Erick con la copa del VI CONCEPMI" loading="lazy" style="object-position:50% 20%"><span class="zoomi">⤢</span><div class="cap">Con la copa del VI CONCEPMI.</div></div>
+        <div class="tile c"><img src="assets/g_cp2_t.jpg" data-full="assets/g_cp2.jpg" alt="Delegación de la UNI y PROYECTA UNI en el CONCEPMI" loading="lazy"><span class="zoomi">⤢</span><div class="cap">Con la delegación de la UNI y PROYECTA UNI.</div></div>
+        <div class="tile d"><img src="assets/g_cp5_t.jpg" data-full="assets/g_cp5.jpg" alt="Selfie con la delegación de la UNI en el auditorio" loading="lazy"><span class="zoomi">⤢</span><div class="cap">La delegación de la UNI en el auditorio.</div></div>
+        <div class="tile e"><img src="assets/g_cp4_t.jpg" data-full="assets/g_cp4.jpg" alt="Erick con el certificado de primer puesto" loading="lazy" style="object-position:50% 25%"><span class="zoomi">⤢</span><div class="cap">Con el certificado de primer puesto otorgado a la UNI.</div></div>
+      </div>
+    </div>
+
+    <div class="event cy reveal d2">
+      <div class="ev-head">
+        <div class="medal silver">2</div>
+        <div>
+          <div class="ev-tag">PROYECTA UNI · Proyecta Mentorship Program I (P1MP 26-2)</div>
+          <h3>Segundo lugar en la exposición final</h3>
+          <p>Sustenté VALVIA, nuestro pavimento piloto permeable de adoquines de concreto con valvas trituradas de concha de abanico. La premiación fue en el auditorio del CTIC UNI.</p>
+        </div>
+      </div>
+      <div class="mosaic m2" data-gal="pr">
+        <div class="tile a"><img src="assets/g_pr3_t.jpg" data-full="assets/g_pr3.jpg" alt="Ganadores del P1MP con el banderín de PROYECTA UNI" loading="lazy"><span class="zoomi">⤢</span><div class="cap">Los ganadores con el banderín de PROYECTA UNI.</div></div>
+        <div class="tile"><img src="assets/g_pr1_t.jpg" data-full="assets/g_pr1.jpg" alt="Entrega de diplomas del P1MP" loading="lazy"><span class="zoomi">⤢</span><div class="cap">Entrega de diplomas.</div></div>
+        <div class="tile"><img src="assets/g_pr2_t.jpg" data-full="assets/g_pr2.jpg" alt="Premiación del P1MP en el CTIC UNI" loading="lazy"><span class="zoomi">⤢</span><div class="cap">Premiación en el CTIC UNI.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FORMACIÓN ================= -->
 <section id="formacion">
   <div class="wrap">
@@ -915,6 +1006,16 @@ function hiPy(line){let out='',m,last=0;const re=/(#.*$)|("(?:\\.|[^"\\])*"|'(?:
 async function loadCode(p){codeLoaded=true;$$('#files button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('#vname').textContent=p;$('#vraw').href='assets/code/'+p;
   const v=$('#vcode');v.textContent='Cargando…';try{const t=await (await fetch('assets/code/'+p)).text();const py=p.endsWith('.py');
     v.innerHTML=t.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${py?hiPy(l):esc(l)}`).join('\n');v.scrollTop=0}catch(e){v.textContent='No se pudo cargar el archivo.'}}
+/* ---------- momentos: galería con lightbox ---------- */
+document.querySelectorAll('[data-gal]').forEach(g=>{
+  const tiles=[...g.querySelectorAll('.tile img')];
+  const list=tiles.map(im=>({src:im.dataset.full||im.src,alt:im.alt,cap:im.closest('.tile').querySelector('.cap').textContent}));
+  tiles.forEach((im,i)=>im.closest('.tile').addEventListener('click',()=>openList(list,i)));
+});
+document.querySelectorAll('#momentos video').forEach(v=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}
+  new IntersectionObserver(es=>es.forEach(e=>{if(!v.controls){e.isIntersecting?v.play().catch(()=>{}):v.pause()}})).observe(v);
+});
 </script>
 </body>
 </html>
